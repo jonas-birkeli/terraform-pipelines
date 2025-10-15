@@ -46,4 +46,4 @@ IIKG3005.pem
 .DS_Store
 .terraform.lock.hcl
 source
-.en
+.env
