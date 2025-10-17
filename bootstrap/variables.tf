@@ -36,43 +36,43 @@ variable "region" {
 }
 
 variable "network_name" {
-  type        = string
-  default     = "bootstrap-net"
+  type    = string
+  default = "bootstrap-net"
 }
 
 variable "subnet_name" {
-  type        = string
-  default     = "bootstrap-subnet"
+  type    = string
+  default = "bootstrap-subnet"
 }
 
 variable "subnet_cidr" {
-  type        = string
-  default     = "192.168.100.0/24"
+  type    = string
+  default = "192.168.100.0/24"
 }
 
 variable "router_name" {
-  type        = string
-  default     = "bootstrap-router"
+  type    = string
+  default = "bootstrap-router"
 }
 
 variable "external_network_name" {
-  type        = string
-  default     = "ntnu-internal"
+  type    = string
+  default = "ntnu-internal"
 }
 
 variable "vm_name" {
-  type        = string
-  default     = "bootstrap-vm"
+  type    = string
+  default = "bootstrap-vm"
 }
 
 variable "vm_image" {
-  type        = string
-  default     = "cf5dc427-0a2d-41ea-a9e8-d3e62e8477d0"
+  type    = string
+  default = "cf5dc427-0a2d-41ea-a9e8-d3e62e8477d0"
 }
 
 variable "vm_flavor" {
-  type        = string
-  default     = "gx3.2c2r"
+  type    = string
+  default = "gx3.2c2r"
 }
 
 variable "ssh_key_name" {

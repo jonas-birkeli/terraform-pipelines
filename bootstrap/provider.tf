@@ -1,5 +1,5 @@
 terraform {
-  required_version = ">= 0.14.0"
+  required_version = ">= 1.5.0"
   backend "http" {
     address        = "https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/runner"
     lock_address   = "https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/runner/lock"

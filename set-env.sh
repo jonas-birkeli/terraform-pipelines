@@ -20,7 +20,7 @@ export TF_VAR_os_domain_name=$OS_DOMAIN_NAME
 export TF_VAR_region=$REGION
 
 # Export Terraform HTTP backend credentials
-export TF_HTTP_USERNAME=$GITLAB_USERNAME
-export TF_HTTP_PASSWORD=$GITLAB_ACCESS_TOKEN
+export TF_HTTP_USERNAME="$GITLAB_USERNAME"
+export TF_HTTP_PASSWORD="$GITLAB_ACCESS_TOKEN"
 
 echo "Environment ready."

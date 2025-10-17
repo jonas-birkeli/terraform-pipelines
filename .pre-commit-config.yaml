@@ -1,7 +1,25 @@
+# .pre-commit-config.yaml
 repos:
   - repo: https://github.com/antonbabenko/pre-commit-terraform
-    rev: v1.72.0
+    rev: v1.73.0
     hooks:
       - id: terraform_fmt
+        entry: bash -c 'for dir in $(git rev-parse --show-toplevel)/bootstrap $(git rev-parse --show-toplevel)/delivery/envs/*; do
+                            [ -d "$dir" ] && terraform -chdir="$dir" fmt -check;
+                         done'
+        language: system
+        types: [terraform]
+
       - id: terraform_validate
+        entry: bash -c 'source set-env.sh; for dir in $(git rev-parse --show-toplevel)/bootstrap $(git rev-parse --show-toplevel)/delivery/envs/*; do
+                            [ -d "$dir" ] && terraform -chdir="$dir" init -input=false && terraform -chdir="$dir" validate -no-color;
+                         done'
+        language: system
+        types: [terraform]
+
       - id: terraform_docs
+        entry: bash -c 'for dir in $(git rev-parse --show-toplevel)/bootstrap $(git rev-parse --show-toplevel)/delivery/envs/*; do
+                            [ -d "$dir" ] && terraform-docs markdown table "$dir" > "$dir/README.md";
+                         done'
+        language: system
+        types: [terraform]
