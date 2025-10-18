@@ -17,15 +17,20 @@ repos:
         types: [terraform]
 
       - id: terraform_docs
-        entry: bash -c 'for dir in $(git rev-parse --show-toplevel)/bootstrap \
-                                $(git rev-parse --show-toplevel)/delivery/envs/* \
-                                $(git rev-parse --show-toplevel)/delivery/modules/*; do
-                            if [ -d "$dir" ] && ls "$dir"/*.tf >/dev/null 2>&1; then
-                              terraform-docs markdown table --output-file "$dir/README.md" --output-mode inject "$dir";
-                            fi
-                        done'
+        entry: |
+          for dir in $(git rev-parse --show-toplevel)/bootstrap \
+                    $(git rev-parse --show-toplevel)/delivery/envs/* \
+                    $(git rev-parse --show-toplevel)/delivery/modules/*; do
+              if [ -d "$dir" ]; then
+                  tf_files=$(find "$dir" -maxdepth 1 -name "*.tf")
+                  if [ -n "$tf_files" ]; then
+                      terraform-docs markdown table --output-file "$dir/README.md" --output-mode inject "$dir"
+                  fi
+              fi
+          done
         language: system
         types: [terraform]
+
 
   - repo: local
     hooks:
