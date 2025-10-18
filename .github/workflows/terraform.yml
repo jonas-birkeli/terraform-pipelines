@@ -22,7 +22,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v3
 
-      - name: Set up environment variables
+      - name: Load environment variables
         run: |
           source ./set-env.sh
           echo "Environment variables loaded"
@@ -46,7 +46,7 @@ jobs:
           echo "Using environment $ENVIRONMENT and backend $TF_BACKEND"
 
       # ------------------------
-      # Pre-apply Checks
+      # Pre-apply checks
       # ------------------------
       - name: Terraform Format Check
         run: |
@@ -63,7 +63,7 @@ jobs:
 
       - name: Terraform Docs
         run: |
-          for dir in ./bootstrap ./delivery/envs/*; do
+          for dir in ./bootstrap ./delivery/envs/* ./delivery/modules/*; do
             [ -d "$dir" ] && terraform-docs markdown table "$dir" > "$dir/README.md"
           done
 
@@ -80,11 +80,11 @@ jobs:
           done
 
       # ------------------------
-      # Terraform Init / Plan / Apply
+      # Terraform Init / Plan / Apply (Dev/Test)
       # ------------------------
       - name: Terraform Init
         run: |
-          t init \
+          terraform init \
             -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/$ENVIRONMENT" \
             -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/$ENVIRONMENT/lock" \
             -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/$ENVIRONMENT/lock" \
@@ -96,21 +96,41 @@ jobs:
       - name: Terraform Plan
         run: terraform plan
 
-      - name: Terraform Apply (Auto)
+      - name: Terraform Apply (Dev/Test)
         if: github.ref != 'refs/heads/main'
         run: terraform apply -auto-approve
 
-      - name: Terraform Apply (Prod Manual)
-        if: github.ref == 'refs/heads/main'
-        environment:
-          name: prod
-        run: echo "Manual approval required for prod. Trigger manually via workflow_dispatch or PR merge."
+  terraform-prod:
+    name: Terraform Prod Approval
+    runs-on: self-hosted
+    needs: terraform
+    if: github.ref == 'refs/heads/main'
+    environment: prod
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
 
-      # ------------------------
-      # Optional Destroy for Dev/Test
-      # ------------------------
-      - name: Terraform Destroy (Dev/Test Cleanup)
-        if: github.ref != 'refs/heads/main' && env.CLEANUP == 'true'
+      - name: Load environment variables
         run: |
-          echo "Destroying resources for $ENVIRONMENT"
-          terraform destroy -auto-approve
+          source ./set-env.sh
+          echo "Environment variables loaded"
+
+      - name: Terraform Init
+        run: |
+          terraform init \
+            -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/prod" \
+            -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/prod/lock" \
+            -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/prod/lock" \
+            -backend-config="username=$GITLAB_USERNAME" \
+            -backend-config="password=$GITLAB_ACCESS_TOKEN" \
+            -backend-config="lock_method=POST" \
+            -backend-config="unlock_method=DELETE"
+
+      - name: Terraform Plan
+        run: terraform plan
+
+      - name: Manual Approval Notice
+        run: echo "Manual approval required for prod. Approve in GitHub UI to run apply."
+
+      - name: Terraform Apply (Prod)
+        run: terraform apply -auto-approve
