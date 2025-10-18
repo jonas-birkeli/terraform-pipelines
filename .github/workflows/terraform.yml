@@ -17,15 +17,19 @@ jobs:
   terraform:
     name: Terraform
     runs-on: self-hosted
+    env:
+      OS_AUTH_URL: ${{ secrets.OS_AUTH_URL }}
+      OS_USERNAME: ${{ secrets.OS_USERNAME }}
+      OS_PASSWORD: ${{ secrets.OS_PASSWORD }}
+      OS_PROJECT_ID: ${{ secrets.OS_PROJECT_ID }}
+      OS_USER_DOMAIN_NAME: ${{ secrets.OS_USER_DOMAIN_NAME }}
+      OS_DOMAIN_NAME: ${{ secrets.OS_DOMAIN_NAME }}
+      TF_HTTP_USERNAME: ${{ secrets.GITLAB_USERNAME }}
+      TF_HTTP_PASSWORD: ${{ secrets.GITLAB_ACCESS_TOKEN }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
-
-      - name: Load environment variables
-        run: |
-          source ./set-env.sh
-          echo "Environment variables loaded"
 
       - name: Determine Terraform environment
         id: env
@@ -56,7 +60,6 @@ jobs:
 
       - name: Terraform Validate
         run: |
-          source ./set-env.sh
           for dir in ./bootstrap ./delivery/envs/*; do
             [ -d "$dir" ] && terraform -chdir="$dir" init -input=false && terraform -chdir="$dir" validate -no-color
           done
@@ -88,8 +91,8 @@ jobs:
             -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/$ENVIRONMENT" \
             -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/$ENVIRONMENT/lock" \
             -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/$ENVIRONMENT/lock" \
-            -backend-config="username=$GITLAB_USERNAME" \
-            -backend-config="password=$GITLAB_ACCESS_TOKEN" \
+            -backend-config="username=$TF_HTTP_USERNAME" \
+            -backend-config="password=$TF_HTTP_PASSWORD" \
             -backend-config="lock_method=POST" \
             -backend-config="unlock_method=DELETE"
 
@@ -105,32 +108,53 @@ jobs:
     runs-on: self-hosted
     needs: terraform
     if: github.ref == 'refs/heads/main'
-    environment: prod
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
 
-      - name: Load environment variables
-        run: |
-          source ./set-env.sh
-          echo "Environment variables loaded"
-
       - name: Terraform Init
+        env:
+          TF_HTTP_USERNAME: ${{ secrets.GITLAB_USERNAME }}
+          TF_HTTP_PASSWORD: ${{ secrets.GITLAB_ACCESS_TOKEN }}
+          OS_AUTH_URL: ${{ secrets.OS_AUTH_URL }}
+          OS_USERNAME: ${{ secrets.OS_USERNAME }}
+          OS_PASSWORD: ${{ secrets.OS_PASSWORD }}
+          OS_PROJECT_ID: ${{ secrets.OS_PROJECT_ID }}
+          OS_USER_DOMAIN_NAME: ${{ secrets.OS_USER_DOMAIN_NAME }}
+          OS_DOMAIN_NAME: ${{ secrets.OS_DOMAIN_NAME }}
         run: |
           terraform init \
             -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/prod" \
             -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/prod/lock" \
             -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/prod/lock" \
-            -backend-config="username=$GITLAB_USERNAME" \
-            -backend-config="password=$GITLAB_ACCESS_TOKEN" \
+            -backend-config="username=$TF_HTTP_USERNAME" \
+            -backend-config="password=$TF_HTTP_PASSWORD" \
             -backend-config="lock_method=POST" \
             -backend-config="unlock_method=DELETE"
 
       - name: Terraform Plan
+        env:
+          TF_HTTP_USERNAME: ${{ secrets.GITLAB_USERNAME }}
+          TF_HTTP_PASSWORD: ${{ secrets.GITLAB_ACCESS_TOKEN }}
+          OS_AUTH_URL: ${{ secrets.OS_AUTH_URL }}
+          OS_USERNAME: ${{ secrets.OS_USERNAME }}
+          OS_PASSWORD: ${{ secrets.OS_PASSWORD }}
+          OS_PROJECT_ID: ${{ secrets.OS_PROJECT_ID }}
+          OS_USER_DOMAIN_NAME: ${{ secrets.OS_USER_DOMAIN_NAME }}
+          OS_DOMAIN_NAME: ${{ secrets.OS_DOMAIN_NAME }}
         run: terraform plan
 
       - name: Manual Approval Notice
         run: echo "Manual approval required for prod. Approve in GitHub UI to run apply."
 
       - name: Terraform Apply (Prod)
+        env:
+          TF_HTTP_USERNAME: ${{ secrets.GITLAB_USERNAME }}
+          TF_HTTP_PASSWORD: ${{ secrets.GITLAB_ACCESS_TOKEN }}
+          OS_AUTH_URL: ${{ secrets.OS_AUTH_URL }}
+          OS_USERNAME: ${{ secrets.OS_USERNAME }}
+          OS_PASSWORD: ${{ secrets.OS_PASSWORD }}
+          OS_PROJECT_ID: ${{ secrets.OS_PROJECT_ID }}
+          OS_USER_DOMAIN_NAME: ${{ secrets.OS_USER_DOMAIN_NAME }}
+          OS_DOMAIN_NAME: ${{ secrets.OS_DOMAIN_NAME }}
         run: terraform apply -auto-approve
