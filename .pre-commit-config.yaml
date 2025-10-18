@@ -17,9 +17,11 @@ repos:
         types: [terraform]
 
       - id: terraform_docs
-        entry: bash -c 'for dir in $(git rev-parse --show-toplevel)/bootstrap $(git rev-parse --show-toplevel)/delivery/envs/*; do
+        entry: bash -c 'for dir in $(git rev-parse --show-toplevel)/bootstrap \
+                                $(git rev-parse --show-toplevel)/delivery/envs/* \
+                                $(git rev-parse --show-toplevel)/delivery/modules/*; do
                             [ -d "$dir" ] && terraform-docs markdown table "$dir" > "$dir/README.md";
-                         done'
+                        done'
         language: system
         types: [terraform]
 
