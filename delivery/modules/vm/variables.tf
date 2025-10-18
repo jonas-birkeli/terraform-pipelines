@@ -1,27 +1,27 @@
 variable "environment" {
-    type = string
+  type = string
 }
 
 variable "keypair_name" {
-    type = string
+  type = string
 }
 
 variable "external_network_name" {
-    type = string
+  type = string
 }
 
 variable "network_id" {
-    type = string
+  type = string
 }
 
-variable "subnet" {
-    type    = string
+variable "subnet_id" {
+  type = string
 }
 
 variable "image_id" {
-    type = string
+  type = string
 }
 
 variable "vm_flavor" {
-    type = string
+  type = string
 }

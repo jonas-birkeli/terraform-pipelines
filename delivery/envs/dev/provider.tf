@@ -8,11 +8,10 @@ terraform {
     lock_method    = "POST"
     unlock_method  = "DELETE"
   }
-
   required_providers {
     openstack = {
       source  = "terraform-provider-openstack/openstack"
-      version = "~> 3"
+      version = "~> 3.3"
     }
   }
 }

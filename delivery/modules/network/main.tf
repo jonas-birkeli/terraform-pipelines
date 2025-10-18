@@ -6,10 +6,10 @@ resource "openstack_networking_network_v2" "network" {
 
 # Subnet
 resource "openstack_networking_subnet_v2" "subnet" {
-  name       = "${var.environment}-subnet"
-  network_id = openstack_networking_network_v2.network.id
-  cidr       = var.subnet_cidr
-  ip_version = 4
+  name        = "${var.environment}-subnet"
+  network_id  = openstack_networking_network_v2.network.id
+  cidr        = var.subnet_cidr
+  ip_version  = 4
   enable_dhcp = true
 }
 
@@ -28,7 +28,19 @@ resource "openstack_networking_router_v2" "router" {
 
 # Attach subnet to router
 resource "openstack_networking_router_interface_v2" "router_iface" {
-  router_id = openstack_networking_router_v2.bootstrap_router.id
-  subnet_id = openstack_networking_subnet_v2.bootstrap_subnet.id
+  router_id = openstack_networking_router_v2.router.id
+  subnet_id = openstack_networking_subnet_v2.subnet.id
 }
 
+
+
+
+
+terraform {
+  required_providers {
+    openstack = {
+      source  = "terraform-provider-openstack/openstack"
+      version = "~> 3.3"
+    }
+  }
+}

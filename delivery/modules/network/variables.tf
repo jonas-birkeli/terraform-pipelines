@@ -1,23 +1,23 @@
 variable "environment" {
-  type  = string
+  type = string
 }
 
 variable "network_name" {
-  type    = string
+  type = string
 }
 
 variable "subnet_name" {
-  type    = string
+  type = string
 }
 
 variable "subnet_cidr" {
-  type    = string
+  type = string
 }
 
 variable "router_name" {
-  type    = string
+  type = string
 }
 
 variable "external_network_name" {
-  type    = string
+  type = string
 }
