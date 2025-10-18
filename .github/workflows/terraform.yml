@@ -11,11 +11,12 @@ on:
       - dev
       - test
       - main
+  workflow_dispatch:
 
 jobs:
   terraform:
     name: Terraform
-    runs-on: self-hosted   # Make sure your runner is registered
+    runs-on: self-hosted
 
     steps:
       - name: Checkout repository
@@ -44,9 +45,46 @@ jobs:
           fi
           echo "Using environment $ENVIRONMENT and backend $TF_BACKEND"
 
-      - name: Terraform init
+      # ------------------------
+      # Pre-apply Checks
+      # ------------------------
+      - name: Terraform Format Check
         run: |
-          tofu init \
+          for dir in ./bootstrap ./delivery/envs/*; do
+            [ -d "$dir" ] && terraform -chdir="$dir" fmt -check
+          done
+
+      - name: Terraform Validate
+        run: |
+          source ./set-env.sh
+          for dir in ./bootstrap ./delivery/envs/*; do
+            [ -d "$dir" ] && terraform -chdir="$dir" init -input=false && terraform -chdir="$dir" validate -no-color
+          done
+
+      - name: Terraform Docs
+        run: |
+          for dir in ./bootstrap ./delivery/envs/*; do
+            [ -d "$dir" ] && terraform-docs markdown table "$dir" > "$dir/README.md"
+          done
+
+      - name: TFLint
+        run: |
+          for dir in ./bootstrap ./delivery/envs/*; do
+            [ -d "$dir" ] && tflint "$dir"
+          done
+
+      - name: Checkov Security Scan
+        run: |
+          for dir in ./bootstrap ./delivery/envs/*; do
+            [ -d "$dir" ] && checkov -d "$dir"
+          done
+
+      # ------------------------
+      # Terraform Init / Plan / Apply
+      # ------------------------
+      - name: Terraform Init
+        run: |
+          terraform init \
             -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/$ENVIRONMENT" \
             -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/$ENVIRONMENT/lock" \
             -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/$ENVIRONMENT/lock" \
@@ -55,13 +93,24 @@ jobs:
             -backend-config="lock_method=POST" \
             -backend-config="unlock_method=DELETE"
 
-      - name: Terraform plan
-        run: tofu plan
+      - name: Terraform Plan
+        run: terraform plan
 
-      - name: Terraform apply
-        if: github.ref != 'refs/heads/main'   # Auto apply for dev/test, manual for prod
-        run: tofu apply -auto-approve
+      - name: Terraform Apply (Auto)
+        if: github.ref != 'refs/heads/main'
+        run: terraform apply -auto-approve
 
-      - name: Terraform apply for prod (manual approval)
+      - name: Terraform Apply (Prod Manual)
         if: github.ref == 'refs/heads/main'
-        run: echo "Prod apply requires manual approval. Trigger manually via workflow_dispatch or PR merge."
+        environment:
+          name: prod
+        run: echo "Manual approval required for prod. Trigger manually via workflow_dispatch or PR merge."
+
+      # ------------------------
+      # Optional Destroy for Dev/Test
+      # ------------------------
+      - name: Terraform Destroy (Dev/Test Cleanup)
+        if: github.ref != 'refs/heads/main' && env.CLEANUP == 'true'
+        run: |
+          echo "Destroying resources for $ENVIRONMENT"
+          terraform destroy -auto-approve

@@ -1,4 +1,3 @@
-# .pre-commit-config.yaml
 repos:
   - repo: https://github.com/antonbabenko/pre-commit-terraform
     rev: v1.73.0
@@ -20,6 +19,25 @@ repos:
       - id: terraform_docs
         entry: bash -c 'for dir in $(git rev-parse --show-toplevel)/bootstrap $(git rev-parse --show-toplevel)/delivery/envs/*; do
                             [ -d "$dir" ] && terraform-docs markdown table "$dir" > "$dir/README.md";
+                         done'
+        language: system
+        types: [terraform]
+
+  - repo: local
+    hooks:
+      - id: tflint
+        name: TFLint
+        entry: bash -c 'for dir in $(git rev-parse --show-toplevel)/bootstrap $(git rev-parse --show-toplevel)/delivery/envs/*; do
+                            [ -d "$dir" ] && tflint --chdir "$dir";
+                        done'
+        language: system
+        types: [terraform]
+
+
+      - id: checkov
+        name: Checkov Security Scan
+        entry: bash -c 'for dir in $(git rev-parse --show-toplevel)/bootstrap $(git rev-parse --show-toplevel)/delivery/envs/*; do
+                            [ -d "$dir" ] && checkov -d "$dir";
                          done'
         language: system
         types: [terraform]
