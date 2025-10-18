@@ -20,7 +20,9 @@ repos:
         entry: bash -c 'for dir in $(git rev-parse --show-toplevel)/bootstrap \
                                 $(git rev-parse --show-toplevel)/delivery/envs/* \
                                 $(git rev-parse --show-toplevel)/delivery/modules/*; do
-                            [ -d "$dir" ] && terraform-docs markdown table "$dir" > "$dir/README.md";
+                            if [ -d "$dir" ] && ls "$dir"/*.tf >/dev/null 2>&1; then
+                              terraform-docs markdown table --output-file "$dir/README.md" --output-mode inject "$dir";
+                            fi
                         done'
         language: system
         types: [terraform]
