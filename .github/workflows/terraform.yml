@@ -31,34 +31,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v3
 
-      - name: Install Dependencies
-        run: |
-          # Install Terraform
-          curl -LO https://releases.hashicorp.com/terraform/1.6.5/terraform_1.6.5_linux_amd64.zip
-          unzip terraform_1.6.5_linux_amd64.zip
-          sudo mv terraform /usr/local/bin/
-          terraform -version
-
-          # Install Terraform Docs
-          curl -LO https://github.com/terraform-docs/terraform-docs/releases/download/v0.17.0/terraform-docs-v0.17.0-linux-amd64.tar.gz
-          tar -xzf terraform-docs-v0.17.0-linux-amd64.tar.gz
-          sudo mv terraform-docs /usr/local/bin/
-          terraform-docs version
-
-          # Install TFLint
-          curl -LO https://github.com/terraform-linters/tflint/releases/download/v0.46.2/tflint_linux_amd64.zip
-          unzip tflint_linux_amd64.zip
-          sudo mv tflint /usr/local/bin/
-          tflint --version
-
-          # Install Checkov
-          pip install --user checkov
-          checkov --version
-
-          # Install Pre-commit
-          pip install --user pre-commit
-          pre-commit --version
-
       - name: Determine Terraform environment
         id: env
         run: |
@@ -110,27 +82,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
-
-      - name: Install Dependencies
-        run: |
-          curl -LO https://releases.hashicorp.com/terraform/1.6.5/terraform_1.6.5_linux_amd64.zip
-          unzip terraform_1.6.5_linux_amd64.zip
-          sudo mv terraform /usr/local/bin/
-          terraform -version
-
-          curl -LO https://github.com/terraform-docs/terraform-docs/releases/download/v0.17.0/terraform-docs-v0.17.0-linux-amd64.tar.gz
-          tar -xzf terraform-docs-v0.17.0-linux-amd64.tar.gz
-          sudo mv terraform-docs /usr/local/bin/
-          terraform-docs version
-
-          curl -LO https://github.com/terraform-linters/tflint/releases/download/v0.46.2/tflint_linux_amd64.zip
-          unzip tflint_linux_amd64.zip
-          sudo mv tflint /usr/local/bin/
-          tflint --version
-
-          pip install --user checkov pre-commit
-          checkov --version
-          pre-commit --version
 
       - name: Terraform Init
         env:
