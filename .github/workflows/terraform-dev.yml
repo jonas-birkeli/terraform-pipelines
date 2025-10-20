@@ -1,0 +1,67 @@
+name: Terraform CI/CD - Dev
+
+on:
+  push:
+    branches:
+      - dev
+  pull_request:
+    branches:
+      - dev
+  workflow_dispatch:
+
+jobs:
+  terraform:
+    name: Terraform Infrastructure - Dev
+    runs-on: self-hosted
+
+    env:
+      # ---------------------------
+      # OpenStack credentials
+      # ---------------------------
+      OS_AUTH_URL: ${{ secrets.OS_AUTH_URL }}
+      OS_APPLICATION_CREDENTIAL_ID: ${{ secrets.OP_APPLICATION_ID }}
+      OS_APPLICATION_CREDENTIAL_SECRET: ${{ secrets.OS_APPLICATION_SECRET }}
+      OS_DOMAIN_NAME: ${{ secrets.OS_DOMAIN_NAME }}
+      OS_PROJECT_ID: ${{ secrets.OS_PROJECT_ID }}
+
+      # ---------------------------
+      # GitLab backend credentials
+      # ---------------------------
+      GITLAB_USERNAME: ${{ secrets.GITLAB_USERNAME }}
+      GITLAB_ACCESS_TOKEN: ${{ secrets.GITLAB_ACCESS_TOKEN }}
+      GITLAB_PROJECT_ID: ${{ secrets.GITLAB_PROJECT_ID }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set environment
+        run: echo "ENVIRONMENT=dev" >> $GITHUB_ENV
+
+      - name: Create backend config file
+        run: |
+          cd delivery/envs/dev
+          cat > backend.conf <<EOF
+          address        = "https://gitlab.stud.idi.ntnu.no/api/v4/projects/${{ secrets.GITLAB_PROJECT_ID }}/terraform/state/dev"
+          lock_address   = "https://gitlab.stud.idi.ntnu.no/api/v4/projects/${{ secrets.GITLAB_PROJECT_ID }}/terraform/state/dev/lock"
+          unlock_address = "https://gitlab.stud.idi.ntnu.no/api/v4/projects/${{ secrets.GITLAB_PROJECT_ID }}/terraform/state/dev/lock"
+          lock_method    = "POST"
+          unlock_method  = "DELETE"
+          username       = "${{ secrets.GITLAB_USERNAME }}"
+          password       = "${{ secrets.GITLAB_ACCESS_TOKEN }}"
+          EOF
+
+      - name: Terraform Init
+        run: |
+          cd delivery/envs/dev
+          terraform init -backend-config=backend.conf
+
+      - name: Terraform Plan
+        run: |
+          cd delivery/envs/dev
+          terraform plan -out=tfplan
+
+      - name: Terraform Apply
+        run: |
+          cd delivery/envs/dev
+          terraform apply -auto-approve tfplan
