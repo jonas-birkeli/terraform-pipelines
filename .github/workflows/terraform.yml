@@ -63,7 +63,7 @@ jobs:
         if: github.ref != 'refs/heads/main'
         run: |
           cd delivery/envs/$ENVIRONMENT
-          terraform apply -auto-approve
+          terraform apply -auto-approve -lock=false
 
   terraform-prod:
     name: Terraform Prod Approval
@@ -103,4 +103,4 @@ jobs:
       - name: Terraform Apply (Prod)
         run: |
           cd delivery/envs/$ENVIRONMENT
-          terraform apply -auto-approve
+          terraform apply -auto-approve -lock=false
