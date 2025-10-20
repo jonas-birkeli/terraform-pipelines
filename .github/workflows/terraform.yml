@@ -56,13 +56,27 @@ jobs:
       - name: Terraform Plan
         run: |
           cd delivery/envs/$ENVIRONMENT
-          terraform plan
+          terraform plan \
+            -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/prod" \
+            -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/prod/lock" \
+            -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/prod/lock" \
+            -backend-config="username=$GITLAB_USERNAME" \
+            -backend-config="password=$GITLAB_ACCESS_TOKEN" \
+            -backend-config="lock_method=POST" \
+            -backend-config="unlock_method=DELETE"
 
       - name: Terraform Apply (Dev/Test)
         if: github.ref != 'refs/heads/main'
         run: |
           cd delivery/envs/$ENVIRONMENT
-          terraform apply -auto-approve
+          terraform apply -auto-approve \
+            -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/prod" \
+            -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/prod/lock" \
+            -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/prod/lock" \
+            -backend-config="username=$GITLAB_USERNAME" \
+            -backend-config="password=$GITLAB_ACCESS_TOKEN" \
+            -backend-config="lock_method=POST" \
+            -backend-config="unlock_method=DELETE"
 
   terraform-prod:
     name: Terraform Prod Approval
@@ -91,7 +105,14 @@ jobs:
       - name: Terraform Plan
         run: |
           cd delivery/envs/$ENVIRONMENT
-          terraform plan
+          terraform plan \
+            -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/prod" \
+            -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/prod/lock" \
+            -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/prod/lock" \
+            -backend-config="username=$GITLAB_USERNAME" \
+            -backend-config="password=$GITLAB_ACCESS_TOKEN" \
+            -backend-config="lock_method=POST" \
+            -backend-config="unlock_method=DELETE"
 
       - name: Manual Approval Notice
         run: echo "Manual approval required for prod. Approve in GitHub UI to run apply."
@@ -99,4 +120,11 @@ jobs:
       - name: Terraform Apply (Prod)
         run: |
           cd delivery/envs/$ENVIRONMENT
-          terraform apply -auto-approve
+          terraform apply -auto-approve \
+            -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/prod" \
+            -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/prod/lock" \
+            -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/prod/lock" \
+            -backend-config="username=$GITLAB_USERNAME" \
+            -backend-config="password=$GITLAB_ACCESS_TOKEN" \
+            -backend-config="lock_method=POST" \
+            -backend-config="unlock_method=DELETE"
