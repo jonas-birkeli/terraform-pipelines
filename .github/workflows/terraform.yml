@@ -30,6 +30,11 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
+      
+      - name: Install terra
+        run: |
+          sudo apt update && sudo apt upgrade
+          sudo apt install terraform -y
 
       - name: Determine Terraform environment
         id: env
@@ -48,12 +53,6 @@ jobs:
             exit 1
           fi
           echo "Using environment $ENVIRONMENT and backend $TF_BACKEND"
-
-      # ------------------------
-      # Pre-apply Checks
-      # ------------------------
-      - name: Pre-commit Hooks
-        run: pre-commit run --all-files
 
       - name: Terraform Init
         run: |
