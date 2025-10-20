@@ -51,9 +51,9 @@ jobs:
         run: |
           cd delivery/envs/$ENVIRONMENT
           terraform init \
-            -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/$ENVIRONMENT" \
-            -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/$ENVIRONMENT/lock" \
-            -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/$ENVIRONMENT/lock" \
+            -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/$ENVIRONMENT" \
+            -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/$ENVIRONMENT/lock" \
+            -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/$ENVIRONMENT/lock" \
             -backend-config="username=$TF_HTTP_USERNAME" \
             -backend-config="password=$TF_HTTP_PASSWORD" \
             -backend-config="lock_method=POST" \
@@ -96,9 +96,9 @@ jobs:
         run: |
           cd delivery/envs/$ENVIRONMENT
           terraform init \
-            -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/prod" \
-            -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/prod/lock" \
-            -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/prod/lock" \
+            -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/prod" \
+            -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/prod/lock" \
+            -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/prod/lock" \
             -backend-config="username=$TF_HTTP_USERNAME" \
             -backend-config="password=$TF_HTTP_PASSWORD" \
             -backend-config="lock_method=POST" \
