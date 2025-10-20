@@ -45,6 +45,7 @@ jobs:
           else
             echo "Branch not configured for Terraform"
             exit 1
+          fi
 
       - name: Terraform Init
         run: |
