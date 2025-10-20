@@ -16,43 +16,25 @@ on:
 jobs:
   terraform:
     name: Terraform
-    runs-on: self-hosted
-    env:
-      OS_AUTH_URL: ${{ secrets.OS_AUTH_URL }}
-      OS_USERNAME: ${{ secrets.OS_USERNAME }}
-      OS_PASSWORD: ${{ secrets.OS_PASSWORD }}
-      OS_PROJECT_ID: ${{ secrets.OS_PROJECT_ID }}
-      OS_USER_DOMAIN_NAME: ${{ secrets.OS_USER_DOMAIN_NAME }}
-      OS_DOMAIN_NAME: ${{ secrets.OS_DOMAIN_NAME }}
-      TF_HTTP_USERNAME: ${{ secrets.GITLAB_USERNAME }}
-      TF_HTTP_PASSWORD: ${{ secrets.GITLAB_ACCESS_TOKEN }}
-      GITLAB_PROJECT_ID: ${{ secrets.GITLAB_PROJECT_ID }}
-
+    runs-on: self-hosted  # your runner
     steps:
-      - name: Test secrets
-        run: |
-          echo "OS_USERNAME is $OS_USERNAME"
-          echo "GITLAB_ACCESS_TOKEN is set? ${GITLAB_ACCESS_TOKEN:+YES}"
       - name: Checkout repository
         uses: actions/checkout@v3
 
-      - name: Install Terraform
+      - name: Load environment variables
         run: |
-          sudo apt update
-          sudo apt install -y unzip curl
-          curl -LO https://releases.hashicorp.com/terraform/1.6.5/terraform_1.6.5_linux_amd64.zip
-          unzip terraform_1.6.5_linux_amd64.zip
-          sudo mv terraform /usr/local/bin/terraform
-          terraform -version
+          source /home/ubuntu/.env
+          echo "Environment variables loaded"
 
       - name: Determine Terraform environment
         id: env
         run: |
-          if [[ "${GITHUB_REF##*/}" == "dev" ]]; then
+          BRANCH="${GITHUB_REF##*/}"
+          if [[ "$BRANCH" == "dev" ]]; then
             echo "ENVIRONMENT=dev" >> $GITHUB_ENV
-          elif [[ "${GITHUB_REF##*/}" == "test" ]]; then
+          elif [[ "$BRANCH" == "test" ]]; then
             echo "ENVIRONMENT=test" >> $GITHUB_ENV
-          elif [[ "${GITHUB_REF##*/}" == "main" ]]; then
+          elif [[ "$BRANCH" == "main" ]]; then
             echo "ENVIRONMENT=prod" >> $GITHUB_ENV
           else
             echo "Branch not configured for Terraform"
@@ -62,11 +44,11 @@ jobs:
       - name: Terraform Init
         run: |
           terraform init \
-            -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/${GITLAB_PROJECT_ID}/terraform/state/$ENVIRONMENT" \
-            -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/${GITLAB_PROJECT_ID}/terraform/state/$ENVIRONMENT/lock" \
-            -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/${GITLAB_PROJECT_ID}/terraform/state/$ENVIRONMENT/lock" \
-            -backend-config="username=${TF_HTTP_USERNAME}" \
-            -backend-config="password=${TF_HTTP_PASSWORD}" \
+            -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/$ENVIRONMENT" \
+            -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/$ENVIRONMENT/lock" \
+            -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/$ENVIRONMENT/lock" \
+            -backend-config="username=$GITLAB_USERNAME" \
+            -backend-config="password=$GITLAB_ACCESS_TOKEN" \
             -backend-config="lock_method=POST" \
             -backend-config="unlock_method=DELETE"
 
@@ -74,7 +56,7 @@ jobs:
         run: terraform plan
 
       - name: Terraform Apply (Dev/Test)
-        if: github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/test'
+        if: github.ref != 'refs/heads/main'
         run: terraform apply -auto-approve
 
   terraform-prod:
@@ -82,29 +64,21 @@ jobs:
     runs-on: self-hosted
     needs: terraform
     if: github.ref == 'refs/heads/main'
-    env:
-      OS_AUTH_URL: ${{ secrets.OS_AUTH_URL }}
-      OS_USERNAME: ${{ secrets.OS_USERNAME }}
-      OS_PASSWORD: ${{ secrets.OS_PASSWORD }}
-      OS_PROJECT_ID: ${{ secrets.OS_PROJECT_ID }}
-      OS_USER_DOMAIN_NAME: ${{ secrets.OS_USER_DOMAIN_NAME }}
-      OS_DOMAIN_NAME: ${{ secrets.OS_DOMAIN_NAME }}
-      TF_HTTP_USERNAME: ${{ secrets.GITLAB_USERNAME }}
-      TF_HTTP_PASSWORD: ${{ secrets.GITLAB_ACCESS_TOKEN }}
-      GITLAB_PROJECT_ID: ${{ secrets.GITLAB_PROJECT_ID }}
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
 
+      - name: Load environment variables
+        run: source /home/ubuntu/.env
+
       - name: Terraform Init
         run: |
           terraform init \
-            -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/${GITLAB_PROJECT_ID}/terraform/state/prod" \
-            -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/${GITLAB_PROJECT_ID}/terraform/state/prod/lock" \
-            -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/${GITLAB_PROJECT_ID}/terraform/state/prod/lock" \
-            -backend-config="username=${TF_HTTP_USERNAME}" \
-            -backend-config="password=${TF_HTTP_PASSWORD}" \
+            -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/prod" \
+            -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/prod/lock" \
+            -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/$GITLAB_PROJECT_ID/terraform/state/prod/lock" \
+            -backend-config="username=$GITLAB_USERNAME" \
+            -backend-config="password=$GITLAB_ACCESS_TOKEN" \
             -backend-config="lock_method=POST" \
             -backend-config="unlock_method=DELETE"
 
