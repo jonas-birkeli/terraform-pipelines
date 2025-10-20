@@ -54,11 +54,15 @@ jobs:
             -backend-config="unlock_method=DELETE"
 
       - name: Terraform Plan
-        run: terraform plan
+        run: |
+          cd delivery/envs/$ENVIRONMENT
+          terraform plan
 
       - name: Terraform Apply (Dev/Test)
         if: github.ref != 'refs/heads/main'
-        run: terraform apply -auto-approve
+        run: |
+          cd delivery/envs/$ENVIRONMENT
+          terraform apply -auto-approve
 
   terraform-prod:
     name: Terraform Prod Approval
@@ -85,10 +89,14 @@ jobs:
             -backend-config="unlock_method=DELETE"
 
       - name: Terraform Plan
-        run: terraform plan
+        run: |
+          cd delivery/envs/$ENVIRONMENT
+          terraform plan
 
       - name: Manual Approval Notice
         run: echo "Manual approval required for prod. Approve in GitHub UI to run apply."
 
       - name: Terraform Apply (Prod)
-        run: terraform apply -auto-approve
+        run: |
+          cd delivery/envs/$ENVIRONMENT
+          terraform apply -auto-approve
