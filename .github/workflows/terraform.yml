@@ -29,6 +29,10 @@ jobs:
       GITLAB_PROJECT_ID: ${{ secrets.GITLAB_PROJECT_ID }}
 
     steps:
+      - name: Test secrets
+        run: |
+          echo "OS_USERNAME is $OS_USERNAME"
+          echo "GITLAB_ACCESS_TOKEN is set? ${GITLAB_ACCESS_TOKEN:+YES}"
       - name: Checkout repository
         uses: actions/checkout@v3
 
