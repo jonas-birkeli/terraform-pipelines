@@ -23,8 +23,8 @@ jobs:
       # ---------------------------
       OS_AUTH_URL: ${{ secrets.OS_AUTH_URL }}
       OS_AUTH_TYPE: "v3applicationcredential"
-      OS_APPLICATION_CREDENTIAL_ID: ${{ secrets.OP_APPLICATION_CREDENTIAL_ID }}
-      OS_APPLICATION_CREDENTIAL_SECRET: ${{ secrets.OS_APPLICATION_CREDENTIAL_SECRET }}
+      OS_APPLICATION_CREDENTIAL_ID: ${{ secrets.APPLICATION_CREDENTIALS_ID }}
+      OS_APPLICATION_CREDENTIAL_SECRET: ${{ secrets.APPLICATION_CREDENTIALS_SECRET }}
 
       # ---------------------------
       # GitLab backend credentials
