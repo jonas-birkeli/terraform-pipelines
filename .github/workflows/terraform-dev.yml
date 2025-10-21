@@ -54,7 +54,7 @@ jobs:
       - name: Terraform Init
         run: |
           cd delivery/envs/dev
-          terraform init -backend-config=../../backend.conf
+          terraform init
 
       - name: Terraform Plan
         run: |
