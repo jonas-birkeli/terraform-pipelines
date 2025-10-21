@@ -1,9 +1,6 @@
 module "network" {
   source                = "../../modules/network"
-  network_name          = "dev-network"
-  subnet_name           = "dev-subnet"
   subnet_cidr           = "192.168.150.0/24"
-  router_name           = "dev-router"
   external_network_name = var.external_network_name
   environment           = var.environment
 

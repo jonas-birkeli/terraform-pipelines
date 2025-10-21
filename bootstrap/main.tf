@@ -38,7 +38,7 @@ resource "openstack_networking_secgroup_v2" "ssh_sg" {
 
 resource "openstack_networking_secgroup_rule_v2" "ssh_rule" {
   direction         = "ingress"
-  remote_ip_prefix  = "0.0.0.0/0" # allow SSH from anywhere
+  remote_ip_prefix  = "10.0.0.0/8" # allow SSH from NTNU
   ethertype         = "IPv4"
   protocol          = "tcp"
   port_range_min    = 22

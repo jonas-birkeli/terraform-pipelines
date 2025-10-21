@@ -5,19 +5,6 @@ packages:
   - git
   - software-properties-common
 
-write_files:
-  - path: /home/ubuntu/set-env.sh
-    owner: ubuntu:ubuntu
-    permissions: '0755'
-    content: |
-      #!/usr/bin/env bash
-      if [ -f /home/ubuntu/.env ]; then
-        echo "Loading environment variables from .env..."
-        export $(grep -v '^#' /home/ubuntu/.env | xargs)
-      else
-        echo "Warning: .env file not found. Please upload it securely."
-      fi
-
 runcmd:
   - apt-get update -y && apt-get upgrade -y
   - which terraform || (curl -LO https://releases.hashicorp.com/terraform/1.6.5/terraform_1.6.5_linux_amd64.zip && unzip terraform_1.6.5_linux_amd64.zip && mv terraform /usr/local/bin/)

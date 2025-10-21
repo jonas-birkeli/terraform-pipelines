@@ -47,3 +47,5 @@ IIKG3005.pem
 .terraform.lock.hcl
 source
 .env
+
+*.conf

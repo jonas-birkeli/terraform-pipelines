@@ -1,55 +1,49 @@
-repos:
+repos:  
+# Terraform FMT
+# Terraform Validate
+# TFlint
   - repo: https://github.com/antonbabenko/pre-commit-terraform
-    rev: v1.73.0
+    rev: v1.103.0
     hooks:
       - id: terraform_fmt
-        entry: bash -c 'for dir in $(git rev-parse --show-toplevel)/bootstrap $(git rev-parse --show-toplevel)/delivery/envs/*; do
-                            [ -d "$dir" ] && terraform -chdir="$dir" fmt -check;
-                         done'
-        language: system
-        types: [terraform]
+        args:
+          - --args=-recursive
 
       - id: terraform_validate
-        entry: bash -c 'source set-env.sh; for dir in $(git rev-parse --show-toplevel)/bootstrap $(git rev-parse --show-toplevel)/delivery/envs/*; do
-                            [ -d "$dir" ] && terraform -chdir="$dir" init -input=false && terraform -chdir="$dir" validate -no-color;
-                         done'
-        language: system
-        types: [terraform]
+        args:
+          - --hook-config=--retry-once-with-cleanup=true
+          - --tf-init-args=-backend=false
 
-      - id: terraform_docs
-        entry: |
-          bash -c '
-          for dir in $(git rev-parse --show-toplevel)/bootstrap \
-                    $(git rev-parse --show-toplevel)/delivery/envs/* \
-                    $(git rev-parse --show-toplevel)/delivery/modules/*; do
-              if [ -d "$dir" ]; then
-                  tf_files=$(find "$dir" -maxdepth 1 -name "*.tf")
-                  if [ -n "$tf_files" ]; then
-                      terraform-docs markdown table --output-file "$dir/README.md" --output-mode inject "$dir"
-                  fi
-              fi
-          done
-          '
-        language: system
-        types: [terraform]
-
-
-
-  - repo: local
+      - id: terraform_tflint
+        args:
+          - --args=--recursive
+  
+# Terraform Docs
+  - repo: https://github.com/terraform-docs/terraform-docs
+    rev: v0.20.0
     hooks:
-      - id: tflint
-        name: TFLint
-        entry: bash -c 'for dir in $(git rev-parse --show-toplevel)/bootstrap $(git rev-parse --show-toplevel)/delivery/envs/*; do
-                            [ -d "$dir" ] && tflint --chdir "$dir";
-                        done'
-        language: system
-        types: [terraform]
+      - id: terraform-docs-go
+        name: terraform-docs-modules
+        args:
+          - --output-file=README.md
+          - --output-mode=inject
+          - --recursive
+          - --recursive-path=delivery/modules
+      - id: terraform-docs-go
+        name: terraform-docs-stacks
+        args:
+          - --output-file=README.md
+          - --output-mode=inject
+          - --recursive
+          - --recursive-path=/delivery/envs
 
-
+# Checkov
+  - repo: https://github.com/bridgecrewio/checkov
+    rev: 3.2.485
+    hooks:
       - id: checkov
         name: Checkov Security Scan
-        entry: bash -c 'for dir in $(git rev-parse --show-toplevel)/bootstrap $(git rev-parse --show-toplevel)/delivery/envs/*; do
-                            [ -d "$dir" ] && checkov -d "$dir";
-                         done'
-        language: system
-        types: [terraform]
+        args:
+          - --directory=.
+          - --framework=terraform
+          - --quiet
