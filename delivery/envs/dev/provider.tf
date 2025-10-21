@@ -7,6 +7,7 @@ terraform {
     unlock_address = "https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/dev/lock"
     lock_method    = "POST"
     unlock_method  = "DELETE"
+    retry_wait_min = 5
   }
   required_providers {
     openstack = {

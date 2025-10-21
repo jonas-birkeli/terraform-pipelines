@@ -61,6 +61,7 @@ jobs:
           unlock_method="DELETE"
           username="${{ secrets.GITLAB_USERNAME }}"
           password="${{ secrets.GITLAB_ACCESS_TOKEN }}"
+          retry_wait_min=5
           EOF
 
       - name: Terraform Format Check
