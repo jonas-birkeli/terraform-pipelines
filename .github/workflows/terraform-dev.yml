@@ -40,16 +40,6 @@ jobs:
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: latest
-      
-      - name: Debug secrets (remove after testing)
-        run: |
-          echo "OS_AUTH_URL is set: $([[ -n "$OS_AUTH_URL" ]] && echo 'YES' || echo 'NO')"
-          echo "OS_APP_CRED_ID is set: $([[ -n "$OS_APPLICATION_CREDENTIAL_ID" ]] && echo 'YES' || echo 'NO')"
-          echo "OS_APP_CRED_SECRET is set: $([[ -n "$OS_APPLICATION_CREDENTIAL_SECRET" ]] && echo 'YES' || echo 'NO')"
-          echo "GITLAB_USERNAME is set: $([[ -n "$GITLAB_USERNAME" ]] && echo 'YES' || echo 'NO')"
-          echo "GITLAB_TOKEN is set: $([[ -n "$GITLAB_ACCESS_TOKEN" ]] && echo 'YES' || echo 'NO')"
-          echo "TF_HTTP_USERNAME is set: $([[ -n "$TF_HTTP_USERNAME" ]] && echo 'YES' || echo 'NO')"
-          echo "TF_HTTP_PASSWORD is set: $([[ -n "$TF_HTTP_PASSWORD" ]] && echo 'YES' || echo 'NO')"
 
       - name: Create backend config file
         run: |
@@ -69,7 +59,7 @@ jobs:
         continue-on-error: true
 
       - name: Terraform Init
-        run: terraform init -backend-config=backend.conf
+        run: terraform init #-backend-config=backend.conf
 
       - name: Terraform Validate
         run: terraform validate

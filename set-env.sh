@@ -4,6 +4,20 @@
 source .env
 
 # Export OpenStack env
+
+
+export OS_AUTH_URL
+export OS_IDENTITY_API_VERSION
+export OS_INTERFACE
+export OS_ENDPOINT_TYPE
+
+export OS_USERDOMAIN_NAME
+export OS_DOMAIN_NAME
+export OS_USERNAME
+export OS_PASSWORD
+export OS_PROJECT_ID
+export OS_USERNAME
+export OS_PASSWORD
 export OS_PROJECT_ID
 export APPLICATION_ID
 export APPLICATION_SECRET
