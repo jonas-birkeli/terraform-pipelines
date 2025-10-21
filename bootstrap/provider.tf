@@ -16,8 +16,6 @@ terraform {
   }
 }
 
-provider "openstack" {
-  #auth_url                      = var.auth_url
-  #application_credential_id     = var.app_cred_id
-  #application_credential_secret = var.app_cred_secret
-}
+
+
+provider "openstack" {}
