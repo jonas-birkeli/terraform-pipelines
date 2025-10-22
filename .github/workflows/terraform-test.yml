@@ -1,9 +1,6 @@
 name: Terraform CI/CD - Test
 
 on:
-  push:
-    branches:
-      - test
   pull_request:
     branches:
       - test
@@ -11,39 +8,59 @@ on:
 
 jobs:
   terraform:
-    name: Terraform - Test
+    name: Terraform Infrastructure - Test
     runs-on: self-hosted
+    environment: test
+    defaults:
+      run:
+        working-directory: delivery/envs/test
+
     env:
+      # ---------------------------
+      # OpenStack credentials
+      # ---------------------------
       OS_AUTH_URL: ${{ secrets.OS_AUTH_URL }}
-      OS_USERNAME: ${{ secrets.OS_USERNAME }}
-      OS_PASSWORD: ${{ secrets.OS_PASSWORD }}
-      OS_PROJECT_ID: ${{ secrets.OS_PROJECT_ID }}
-      OS_USER_DOMAIN_NAME: ${{ secrets.OS_USER_DOMAIN_NAME }}
-      OS_DOMAIN_NAME: ${{ secrets.OS_DOMAIN_NAME }}
+      OS_AUTH_TYPE: "v3applicationcredential"
+      OS_APPLICATION_CREDENTIAL_ID: ${{ secrets.APPLICATION_CREDENTIALS_ID }}
+      OS_APPLICATION_CREDENTIAL_SECRET: ${{ secrets.APPLICATION_CREDENTIALS_SECRET }}
+
+      # ---------------------------
+      # GitLab backend credentials
+      # ---------------------------
       TF_HTTP_USERNAME: ${{ secrets.GITLAB_USERNAME }}
       TF_HTTP_PASSWORD: ${{ secrets.GITLAB_ACCESS_TOKEN }}
-      GITLAB_PROJECT_ID: ${{ secrets.GITLAB_PROJECT_ID }}
+
+      # ---------------------------
+      # Environment-specific variables (from environment variables)
+      # ---------------------------
+      TF_VAR_ENVIRONMENT: ${{ vars.TF_VAR_ENVIRONMENT }}
+      TF_VAR_EXTERNAL_NETWORK_NAME: ${{ vars.TF_VAR_EXTERNAL_NETWORK_NAME }}
+      TF_VAR_IMAGE_ID: ${{ vars.TF_VAR_IMAGE_ID }}
+      TF_VAR_KEYPAIR_NAME: ${{ vars.TF_VAR_KEYPAIR_NAME }}
+      TF_VAR_VM_FLAVOR: ${{ vars.TF_VAR_VM_FLAVOR }}
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
-      - name: Set environment
-        run: echo "ENVIRONMENT=test" >> $GITHUB_ENV
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: latest
+
+      - name: Terraform Format Check
+        run: terraform fmt -check -recursive
+        continue-on-error: true
 
       - name: Terraform Init
-        run: |
-          cd delivery/envs/$ENVIRONMENT
-          terraform init \
-            -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/test" \
-            -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/test/lock" \
-            -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/test/lock" \
-            -backend-config="username=$TF_HTTP_USERNAME" \
-            -backend-config="password=$TF_HTTP_PASSWORD" \
-            -backend-config="lock_method=POST" \
-            -backend-config="unlock_method=DELETE"
+        run: terraform init
+
+      - name: Terraform Validate
+        run: terraform validate
+
+      - name: Terraform Plan
+        run: terraform plan -out=tfplan
 
       - name: Terraform Apply
-        run: |
-          cd delivery/envs/$ENVIRONMENT
-          terraform apply -auto-approve
+        if: github.event_name == 'push' && github.ref == 'refs/heads/test'
+        run: terraform apply -auto-approve tfplan
