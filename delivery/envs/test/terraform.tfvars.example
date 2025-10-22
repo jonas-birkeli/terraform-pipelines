@@ -1,5 +1,5 @@
-environment = "dev"
-external_network_name  = "ntnu-internal" # Default NTNU network
-vm_flavor= "gx3.2c2r" # 40 GB
-image_id= "cf5dc427-0a2d-41ea-a9e8-d3e62e8477d0" # Ubuntu 24.04 Noble Numbat
-keypair_name= "id_rsa"
+ENVIRONMENT           = "test-local"
+EXTERNAL_NETWORK_NAME = "ntnu-internal"
+VM_FLAVOR             = "gx3.2c2r"
+IMAGE_ID              = "cf5dc427-0a2d-41ea-a9e8-d3e62e8477d0"
+KEYPAIR_NAME          = "your_key"
