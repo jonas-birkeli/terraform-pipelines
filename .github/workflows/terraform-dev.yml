@@ -33,6 +33,15 @@ jobs:
       TF_HTTP_USERNAME: ${{ secrets.GITLAB_USERNAME }}
       TF_HTTP_PASSWORD: ${{ secrets.GITLAB_ACCESS_TOKEN }}
 
+      # ---------------------------
+      # Environment-specific variables (from environment variables)
+      # ---------------------------
+      ENVIRONMENT: ${{ vars.ENVIRONMENT }}
+      EXTERNAL_NETWORK_NAME: ${{ vars.EXTERNAL_NETWORK_NAME }}
+      TF_VAR_IMAGE_ID: ${{ vars.TF_VAR_IMAGE_ID }}
+      TF_VAR_KEYPAIR_NAME: ${{ vars.TF_VAR_KEYPAIR_NAME }}
+      TF_VAR_VM_FLAVOR: ${{ vars.TF_VAR_VM_FLAVOR }}
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
