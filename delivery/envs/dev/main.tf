@@ -4,9 +4,7 @@ module "network" {
   external_network_name = var.external_network_name
   environment           = var.environment
 
-  providers = {
-    openstack = openstack
-  }
+
 }
 
 module "vm" {
@@ -21,7 +19,5 @@ module "vm" {
 
   depends_on = [module.network]
 
-  providers = {
-    openstack = openstack
-  }
+
 }
