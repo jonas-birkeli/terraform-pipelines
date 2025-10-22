@@ -36,8 +36,8 @@ jobs:
       # ---------------------------
       # Environment-specific variables (from environment variables)
       # ---------------------------
-      ENVIRONMENT: ${{ vars.TF_VAR_ENVIRONMENT }}
-      EXTERNAL_NETWORK_NAME: ${{ vars.TF_VAR_EXTERNAL_NETWORK_NAME }}
+      TF_VAR_ENVIRONMENT: ${{ vars.TF_VAR_ENVIRONMENT }}
+      TF_VAR_EXTERNAL_NETWORK_NAME: ${{ vars.TF_VAR_EXTERNAL_NETWORK_NAME }}
       TF_VAR_IMAGE_ID: ${{ vars.TF_VAR_IMAGE_ID }}
       TF_VAR_KEYPAIR_NAME: ${{ vars.TF_VAR_KEYPAIR_NAME }}
       TF_VAR_VM_FLAVOR: ${{ vars.TF_VAR_VM_FLAVOR }}
