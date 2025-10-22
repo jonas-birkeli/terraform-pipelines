@@ -1,24 +1,24 @@
-variable "environment" {
+variable "ENVIRONMENT" {
   type        = string
   description = "Environment name (dev/test/prod)"
 }
 
-variable "external_network_name" {
+variable "EXTERNAL_NETWORK_NAME" {
   type        = string
   description = "External network for floating IPs"
 }
 
-variable "vm_flavor" {
+variable "VM_FLAVOR" {
   type        = string
   description = "Flavor name for VM"
 }
 
-variable "image_id" {
+variable "IMAGE_ID" {
   type        = string
   description = "Image ID for VM"
 }
 
-variable "keypair_name" {
+variable "KEYPAIR_NAME" {
   type        = string
   description = "SSH keypair name"
 }
