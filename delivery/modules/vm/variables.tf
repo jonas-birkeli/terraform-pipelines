@@ -1,27 +1,34 @@
 variable "environment" {
-  type = string
+  description = "Environment for module"
+  type        = string
 }
 
 variable "keypair_name" {
-  type = string
+  description = "Name of keypair for autentication"
+  type        = string
 }
 
 variable "external_network_name" {
-  type = string
+  description = "Name of external IP pool name"
+  type        = string
 }
 
 variable "network_id" {
-  type = string
+  description = "Id of network to attach to"
+  type        = string
 }
 
 variable "subnet_id" {
-  type = string
+  description = "Id of subnet to attach to"
+  type        = string
 }
 
 variable "image_id" {
-  type = string
+  description = "Id of image to use"
+  type        = string
 }
 
 variable "vm_flavor" {
-  type = string
+  description = "Flavor of image to use"
+  type        = string
 }
