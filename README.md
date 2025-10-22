@@ -21,5 +21,10 @@ You will be prompted with the IP which you can SSH into and create the runner.
 Then navigate to `/delivery` and do the same.
 
 
+## Project structure
+I have included the runner VM in this project for easy setup.
+
+Note that the runner takes github secrets into consideration, and the runner must be manually setup to not include secrets in cloud-init.
+
 #### Workflow
 I have split the workflows into three separate stages, based on the branch being pushed upstream.
