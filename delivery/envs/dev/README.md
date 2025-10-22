@@ -52,6 +52,9 @@ No resources.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
+| <a name="input_app_cred_id"></a> [app\_cred\_id](#input\_app\_cred\_id) | Application credentials ID for provider | `string` | `""` | no |
+| <a name="input_app_cred_secret"></a> [app\_cred\_secret](#input\_app\_cred\_secret) | Application credentials secret for provider | `string` | `""` | no |
+| <a name="input_auth_url"></a> [auth\_url](#input\_auth\_url) | Auth URL for provider | `string` | `""` | no |
 | <a name="input_environment"></a> [environment](#input\_environment) | Environment name (dev/test/prod) | `string` | `"dev"` | no |
 | <a name="input_external_network_name"></a> [external\_network\_name](#input\_external\_network\_name) | External network for floating IPs | `string` | `"ntnu-internal"` | no |
 | <a name="input_image_id"></a> [image\_id](#input\_image\_id) | Image ID for VM | `string` | `"cf5dc427-0a2d-41ea-a9e8-d3e62e8477d0"` | no |

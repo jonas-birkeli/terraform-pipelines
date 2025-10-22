@@ -69,7 +69,7 @@ No modules.
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5.0 |
-| <a name="requirement_openstack"></a> [openstack](#requirement\_openstack) | ~> 3 |
+| <a name="requirement_openstack"></a> [openstack](#requirement\_openstack) | ~> 3.3 |
 
 ## Providers
 
@@ -101,15 +101,11 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
+| <a name="input_app_cred_id"></a> [app\_cred\_id](#input\_app\_cred\_id) | Application credentials ID for provider | `string` | `""` | no |
+| <a name="input_app_cred_secret"></a> [app\_cred\_secret](#input\_app\_cred\_secret) | Application credentials secret for provider | `string` | `""` | no |
+| <a name="input_auth_url"></a> [auth\_url](#input\_auth\_url) | Auth URL for provider | `string` | `""` | no |
 | <a name="input_external_network_name"></a> [external\_network\_name](#input\_external\_network\_name) | n/a | `string` | `"ntnu-internal"` | no |
 | <a name="input_network_name"></a> [network\_name](#input\_network\_name) | n/a | `string` | `"bootstrap-net"` | no |
-| <a name="input_os_auth_url"></a> [os\_auth\_url](#input\_os\_auth\_url) | OpenStack Auth URL | `string` | n/a | yes |
-| <a name="input_os_domain_name"></a> [os\_domain\_name](#input\_os\_domain\_name) | OpenStack Domain Name | `string` | n/a | yes |
-| <a name="input_os_password"></a> [os\_password](#input\_os\_password) | OpenStack Password | `string` | n/a | yes |
-| <a name="input_os_project_id"></a> [os\_project\_id](#input\_os\_project\_id) | OpenStack Project ID | `string` | n/a | yes |
-| <a name="input_os_user_domain_name"></a> [os\_user\_domain\_name](#input\_os\_user\_domain\_name) | OpenStack User Domain Name | `string` | n/a | yes |
-| <a name="input_os_username"></a> [os\_username](#input\_os\_username) | OpenStack Username | `string` | n/a | yes |
-| <a name="input_region"></a> [region](#input\_region) | OpenStack region | `string` | `"RegionOne"` | no |
 | <a name="input_router_name"></a> [router\_name](#input\_router\_name) | n/a | `string` | `"bootstrap-router"` | no |
 | <a name="input_ssh_key_name"></a> [ssh\_key\_name](#input\_ssh\_key\_name) | Existing SSH key name in OpenStack | `string` | `"id_rsa_ntnu"` | no |
 | <a name="input_subnet_cidr"></a> [subnet\_cidr](#input\_subnet\_cidr) | n/a | `string` | `"192.168.100.0/24"` | no |
