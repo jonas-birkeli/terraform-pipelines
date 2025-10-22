@@ -13,6 +13,7 @@ jobs:
   terraform:
     name: Terraform Infrastructure - Dev
     runs-on: self-hosted
+    environment: dev
     defaults:
       run:
         working-directory: delivery/envs/dev
