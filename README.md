@@ -28,3 +28,29 @@ Note that the runner takes github secrets into consideration, and the runner mus
 
 #### Workflow
 I have split the workflows into three separate stages, based on the branch being pushed upstream.
+
+<!-- BEGIN_TF_DOCS -->
+## Requirements
+
+No requirements.
+
+## Providers
+
+No providers.
+
+## Modules
+
+No modules.
+
+## Resources
+
+No resources.
+
+## Inputs
+
+No inputs.
+
+## Outputs
+
+No outputs.
+<!-- END_TF_DOCS -->
