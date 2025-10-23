@@ -4,7 +4,6 @@ resource "openstack_networking_port_v2" "vm_port" {
   fixed_ip {
     subnet_id = var.subnet_id
   }
-  security_group_ids = ["default"]
 }
 
 # VM
