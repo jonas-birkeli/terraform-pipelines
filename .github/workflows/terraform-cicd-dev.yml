@@ -53,14 +53,14 @@ jobs:
         run: terraform init -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-network" -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-network/lock" -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-network/lock"
 
       - name: Terraform Validate
-        run: terraform -chdir=$WORKDIR validate
+        run: terraform validate
 
       - name: Terraform Plan
-        run: terraform -chdir=$WORKDIR plan -out=tfplan -input=false
+        run: terraform plan -out=tfplan -input=false
 
       - name: Terraform Apply
         if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
-        run: terraform -chdir=$WORKDIR apply -auto-approve tfplan
+        run: terraform apply -auto-approve tfplan
 
   terraform-compute:
     name: Terraform Compute
@@ -102,11 +102,11 @@ jobs:
         run: terraform init -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-compute" -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-compute/lock" -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-compute/lock"
 
       - name: Terraform Validate
-        run: terraform -chdir=$WORKDIR validate
+        run: terraform validate
 
       - name: Terraform Plan
-        run: terraform -chdir=$WORKDIR plan -out=tfplan -input=false
+        run: terraform plan -out=tfplan -input=false
 
       - name: Terraform Apply
         if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
-        run: terraform -chdir=$WORKDIR apply -auto-approve tfplan
+        run: terraform apply -auto-approve tfplan
