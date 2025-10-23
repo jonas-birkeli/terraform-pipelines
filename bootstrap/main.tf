@@ -1,23 +1,23 @@
 # Network
 resource "openstack_networking_network_v2" "bootstrap_network" {
-  name = var.network_name
+  name           = var.network_name
   admin_state_up = true
 }
 
 # Subnet
 resource "openstack_networking_subnet_v2" "bootstrap_subnet" {
-  name            = var.subnet_name
-  network_id      = openstack_networking_network_v2.bootstrap_network.id
-  cidr            = var.subnet_cidr
-  ip_version      = 4
+  name        = var.subnet_name
+  network_id  = openstack_networking_network_v2.bootstrap_network.id
+  cidr        = var.subnet_cidr
+  ip_version  = 4
   enable_dhcp = true
 }
 
 # Router
 resource "openstack_networking_router_v2" "bootstrap_router" {
-  name = var.router_name
+  name                = var.router_name
   external_network_id = data.openstack_networking_network_v2.external.id
-  admin_state_up = true
+  admin_state_up      = true
 }
 
 # Attach subnet to router
@@ -38,7 +38,7 @@ resource "openstack_networking_secgroup_v2" "ssh_sg" {
 
 resource "openstack_networking_secgroup_rule_v2" "ssh_rule" {
   direction         = "ingress"
-  remote_ip_prefix  = "0.0.0.0/0"   # allow SSH from anywhere
+  remote_ip_prefix  = "10.0.0.0/8" # allow SSH from NTNU
   ethertype         = "IPv4"
   protocol          = "tcp"
   port_range_min    = 22
@@ -71,6 +71,9 @@ resource "openstack_compute_instance_v2" "bootstrap_vm" {
   network {
     port = openstack_networking_port_v2.vm_port.id
   }
+
+  user_data = file("cloud_init.yaml")
+
 }
 
 

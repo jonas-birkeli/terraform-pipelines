@@ -1,0 +1,11 @@
+#cloud-config
+packages:
+  - unzip
+  - curl
+  - git
+  - software-properties-common
+
+runcmd:
+  - apt-get update -y && apt-get upgrade -y
+  - which terraform || (curl -LO https://releases.hashicorp.com/terraform/1.6.5/terraform_1.6.5_linux_amd64.zip && unzip terraform_1.6.5_linux_amd64.zip && mv terraform /usr/local/bin/)
+  - echo "source /home/ubuntu/set-env.sh" >> /home/ubuntu/.bashrc

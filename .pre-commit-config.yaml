@@ -1,0 +1,49 @@
+repos:  
+# Terraform FMT
+# Terraform Validate
+# TFlint
+  - repo: https://github.com/antonbabenko/pre-commit-terraform
+    rev: v1.103.0
+    hooks:
+      - id: terraform_fmt
+        args:
+          - --args=-recursive
+
+      - id: terraform_validate
+        args:
+          - --hook-config=--retry-once-with-cleanup=true
+          - --tf-init-args=-backend=false
+
+      - id: terraform_tflint
+        args:
+          - --args=--recursive
+  
+# Terraform Docs
+  - repo: https://github.com/terraform-docs/terraform-docs
+    rev: v0.20.0
+    hooks:
+      - id: terraform-docs-go
+        name: terraform-docs-modules
+        args:
+          - --output-file=README.md
+          - --output-mode=inject
+          - --recursive
+          - --recursive-path=delivery/modules
+      - id: terraform-docs-go
+        name: terraform-docs-stacks
+        args:
+          - --output-file=README.md
+          - --output-mode=inject
+          - --recursive
+          - --recursive-path=/delivery/envs
+
+# Checkov
+  - repo: https://github.com/bridgecrewio/checkov
+    rev: 3.2.485
+    hooks:
+      - id: checkov
+        name: Checkov Security Scan
+        args:
+          - --directory=.
+          - --framework=terraform
+          - --quiet
