@@ -1,0 +1,116 @@
+name: Terraform CI/CD - Dev
+
+on:
+  push:
+    branches:
+      - dev
+  pull_request:
+    branches:
+      - dev
+  workflow_dispatch:
+
+jobs:
+  terraform-network:
+    name: Terraform Network
+    runs-on: self-hosted
+    environment: dev
+    env:
+      # OpenStack credentials
+      OS_AUTH_URL: ${{ secrets.OS_AUTH_URL }}
+      OS_AUTH_TYPE: "v3applicationcredential"
+      OS_APPLICATION_CREDENTIAL_ID: ${{ secrets.APPLICATION_CREDENTIALS_ID }}
+      OS_APPLICATION_CREDENTIAL_SECRET: ${{ secrets.APPLICATION_CREDENTIALS_SECRET }}
+
+      # GitLab backend credentials
+      TF_HTTP_USERNAME: ${{ secrets.GITLAB_USERNAME }}
+      TF_HTTP_PASSWORD: ${{ secrets.GITLAB_ACCESS_TOKEN }}
+
+      # Environment-specific variables
+      TF_VAR_ENVIRONMENT: ${{ vars.TF_VAR_ENVIRONMENT }}
+      TF_VAR_EXTERNAL_NETWORK_NAME: ${{ vars.TF_VAR_EXTERNAL_NETWORK_NAME }}
+      TF_VAR_SUBNET_CIDR: ${{ vars.TF_VAR_SUBNET_CIDR }}
+      TF_VAR_IMAGE_ID: ${{ vars.TF_VAR_IMAGE_ID }}
+      TF_VAR_KEYPAIR_NAME: ${{ vars.TF_VAR_KEYPAIR_NAME }}
+      TF_VAR_VM_FLAVOR: ${{ vars.TF_VAR_VM_FLAVOR }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: latest
+
+      - name: Terraform Format Check
+        run: terraform fmt -check -recursive
+        continue-on-error: true
+
+      - name: Terraform Init
+        run: |
+          WORKDIR=delivery/envs/network
+          terraform -chdir=$WORKDIR init \
+            -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-network" \
+            -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-network/lock" \
+            -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-network/lock"
+
+      - name: Terraform Validate
+        run: terraform -chdir=$WORKDIR validate
+
+      - name: Terraform Plan
+        run: terraform -chdir=$WORKDIR plan -out=tfplan -input=false
+
+      - name: Terraform Apply
+        if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+        run: terraform -chdir=$WORKDIR apply -auto-approve tfplan
+
+  terraform-compute:
+    name: Terraform Compute
+    needs: terraform-network
+    runs-on: self-hosted
+    environment: dev
+    env:
+      # OpenStack credentials
+      OS_AUTH_URL: ${{ secrets.OS_AUTH_URL }}
+      OS_AUTH_TYPE: "v3applicationcredential"
+      OS_APPLICATION_CREDENTIAL_ID: ${{ secrets.APPLICATION_CREDENTIALS_ID }}
+      OS_APPLICATION_CREDENTIAL_SECRET: ${{ secrets.APPLICATION_CREDENTIALS_SECRET }}
+
+      # GitLab backend credentials
+      TF_HTTP_USERNAME: ${{ secrets.GITLAB_USERNAME }}
+      TF_HTTP_PASSWORD: ${{ secrets.GITLAB_ACCESS_TOKEN }}
+
+      # Environment-specific variables
+      TF_VAR_ENVIRONMENT: ${{ vars.TF_VAR_ENVIRONMENT }}
+      TF_VAR_EXTERNAL_NETWORK_NAME: ${{ vars.TF_VAR_EXTERNAL_NETWORK_NAME }}
+      TF_VAR_SUBNET_CIDR: ${{ vars.TF_VAR_SUBNET_CIDR }}
+      TF_VAR_IMAGE_ID: ${{ vars.TF_VAR_IMAGE_ID }}
+      TF_VAR_KEYPAIR_NAME: ${{ vars.TF_VAR_KEYPAIR_NAME }}
+      TF_VAR_VM_FLAVOR: ${{ vars.TF_VAR_VM_FLAVOR }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: latest
+
+      - name: Terraform Init
+        run: |
+          WORKDIR=delivery/envs/compute
+          terraform -chdir=$WORKDIR init \
+            -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-compute" \
+            -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-compute/lock" \
+            -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-compute/lock"
+
+      - name: Terraform Validate
+        run: terraform -chdir=$WORKDIR validate
+
+      - name: Terraform Plan
+        run: terraform -chdir=$WORKDIR plan -out=tfplan -input=false
+
+      - name: Terraform Apply
+        if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+        run: terraform -chdir=$WORKDIR apply -auto-approve tfplan
