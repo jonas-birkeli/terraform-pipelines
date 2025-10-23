@@ -14,6 +14,9 @@ jobs:
     name: Terraform Network
     runs-on: self-hosted
     environment: dev
+    defaults:
+      run:
+        working-directory: delivery/envs/network
     env:
       # OpenStack credentials
       OS_AUTH_URL: ${{ secrets.OS_AUTH_URL }}
@@ -47,12 +50,10 @@ jobs:
         continue-on-error: true
 
       - name: Terraform Init
-        run: |
-          WORKDIR=delivery/envs/network
-          terraform -chdir=$WORKDIR init \
-            -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-network" \
-            -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-network/lock" \
-            -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-network/lock"
+        run: terraform init \
+          -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-network" \
+          -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-network/lock" \
+          -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-network/lock"
 
       - name: Terraform Validate
         run: terraform -chdir=$WORKDIR validate
@@ -69,6 +70,9 @@ jobs:
     needs: terraform-network
     runs-on: self-hosted
     environment: dev
+    defaults:
+      run:
+        working-directory: delivery/envs/compute
     env:
       # OpenStack credentials
       OS_AUTH_URL: ${{ secrets.OS_AUTH_URL }}
@@ -98,12 +102,10 @@ jobs:
           terraform_version: latest
 
       - name: Terraform Init
-        run: |
-          WORKDIR=delivery/envs/compute
-          terraform -chdir=$WORKDIR init \
-            -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-compute" \
-            -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-compute/lock" \
-            -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-compute/lock"
+        run: terraform init \
+          -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-compute" \
+          -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-compute/lock" \
+          -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-compute/lock"
 
       - name: Terraform Validate
         run: terraform -chdir=$WORKDIR validate
