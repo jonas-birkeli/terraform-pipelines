@@ -50,10 +50,7 @@ jobs:
         continue-on-error: true
 
       - name: Terraform Init
-        run: terraform init \
-          -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-network" \
-          -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-network/lock" \
-          -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-network/lock"
+        run: terraform init -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-network" -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-network/lock" -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-network/lock"
 
       - name: Terraform Validate
         run: terraform -chdir=$WORKDIR validate
@@ -102,10 +99,7 @@ jobs:
           terraform_version: latest
 
       - name: Terraform Init
-        run: terraform init \
-          -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-compute" \
-          -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-compute/lock" \
-          -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-compute/lock"
+        run: terraform init -backend-config="address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-compute" -backend-config="lock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-compute/lock" -backend-config="unlock_address=https://gitlab.stud.idi.ntnu.no/api/v4/projects/30966/terraform/state/${TF_VAR_ENVIRONMENT}-compute/lock"
 
       - name: Terraform Validate
         run: terraform -chdir=$WORKDIR validate
