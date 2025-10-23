@@ -25,17 +25,27 @@ repos:
       - id: terraform-docs-go
         name: terraform-docs-modules
         args:
+          - markdown
+          - table
           - --output-file=README.md
           - --output-mode=inject
           - --recursive
           - --recursive-path=delivery/modules
+          - .
+        pass_filenames: false
+        
       - id: terraform-docs-go
         name: terraform-docs-stacks
         args:
+          - markdown
+          - table
           - --output-file=README.md
           - --output-mode=inject
           - --recursive
           - --recursive-path=delivery/envs
+          - .
+        pass_filenames: false
+
 
 # Checkov
   - repo: https://github.com/bridgecrewio/checkov
