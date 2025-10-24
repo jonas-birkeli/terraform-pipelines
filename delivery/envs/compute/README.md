@@ -16,6 +16,7 @@
 
 | Name | Source | Version |
 |------|--------|---------|
+| <a name="module_ssh-sg"></a> [ssh-sg](#module\_ssh-sg) | ../../modules/security | n/a |
 | <a name="module_vm"></a> [vm](#module\_vm) | ../../modules/vm | n/a |
 
 ## Resources
