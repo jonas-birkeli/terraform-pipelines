@@ -4,10 +4,9 @@ on:
   push:
     branches:
       - dev
-      - staging
   pull_request:
+    types: [closed]
     branches:
-      - dev
       - staging
   workflow_dispatch:
 
@@ -31,7 +30,7 @@ jobs:
       TF_HTTP_PASSWORD: ${{ secrets.GITLAB_ACCESS_TOKEN }}
 
       # Environment-specific variables
-      TF_VAR_ENVIRONMENT: ${{ vars.TF_VAR_ENVIRONMENT }}
+      TF_VAR_ENVIRONMENT: ${{ github.ref_name }}
       TF_VAR_EXTERNAL_NETWORK_NAME: ${{ vars.TF_VAR_EXTERNAL_NETWORK_NAME }}
       TF_VAR_SUBNET_CIDR: ${{ vars.TF_VAR_SUBNET_CIDR }}
       TF_VAR_IMAGE_ID: ${{ vars.TF_VAR_IMAGE_ID }}
@@ -64,14 +63,14 @@ jobs:
         run: terraform plan -out=tfplan -input=false
 
       - name: Terraform Apply
-        if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+        if: ${{ (github.ref_name == 'dev' && github.event_name == 'push') || (github.ref_name == 'staging' && github.event_name == 'pull_request' && github.event.pull_request.merged == true) }}
         run: terraform apply -auto-approve tfplan
 
   terraform-apply-compute:
     name: Terraform apply compute stack
     needs: terraform-apply-network
     runs-on: self-hosted
-    environment: dev
+    environment: ${{ github.ref_name }}
     defaults:
       run:
         working-directory: delivery/envs/compute
@@ -87,7 +86,7 @@ jobs:
       TF_HTTP_PASSWORD: ${{ secrets.GITLAB_ACCESS_TOKEN }}
 
       # Environment-specific variables
-      TF_VAR_ENVIRONMENT: ${{ vars.TF_VAR_ENVIRONMENT }}
+      TF_VAR_ENVIRONMENT: ${{ github.ref_name }}
       TF_VAR_EXTERNAL_NETWORK_NAME: ${{ vars.TF_VAR_EXTERNAL_NETWORK_NAME }}
       TF_VAR_SUBNET_CIDR: ${{ vars.TF_VAR_SUBNET_CIDR }}
       TF_VAR_IMAGE_ID: ${{ vars.TF_VAR_IMAGE_ID }}
@@ -116,7 +115,7 @@ jobs:
         run: terraform plan -out=tfplan -input=false
 
       - name: Terraform Apply
-        if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+        if: ${{ (github.ref_name == 'dev' && github.event_name == 'push') || (github.ref_name == 'staging' && github.event_name == 'pull_request' && github.event.pull_request.merged == true) }}
         run: terraform apply -auto-approve tfplan
 
   create-staging-pr:
