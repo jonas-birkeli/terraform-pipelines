@@ -13,7 +13,7 @@ on:
 
 jobs:
   terraform-apply-network:
-    name: Terraform Network
+    name: Terraform apply network stack
     runs-on: self-hosted
     environment: ${{ github.ref_name }}
     defaults:
@@ -65,7 +65,7 @@ jobs:
         run: terraform apply -auto-approve tfplan
 
   terraform-apply-compute:
-    name: Terraform Compute
+    name: Terraform apply compute stack
     needs: terraform-apply-network
     runs-on: self-hosted
     environment: dev
@@ -144,4 +144,4 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git checkout -B staging
           git push --force --set-upstream origin staging
-          gh pr create --title "Dev -> Staging" --body "Promoting dev changes to staging after successful deployment. Workflow run: ${{ github.run_number }}, Commit: ${{ github.sha }}, Triggered by: ${{ github.actor }}" --base staging --head dev-to-staging
+          gh pr create --title "Dev -> Staging" --body "Promoting dev changes to staging after successful deployment. Workflow run: ${{ github.run_number }}, Commit: ${{ github.sha }}, Triggered by: ${{ github.actor }}" --base staging --head staging
