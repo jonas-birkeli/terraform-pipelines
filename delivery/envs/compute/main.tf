@@ -1,8 +1,8 @@
 module "ssh-sg" {
   source           = "../../modules/security"
-  sg_name          = "ssh-sg"
-  sg_description   = "SSH security group"
-  remote_ip_prefix = "10.0.0.0/8" # NTNU specific
+  sg_name          = var.SG_NAME
+  sg_description   = var.SG_DESCRIPTION
+  remote_ip_prefix = var.SG_REMOTE_IP_PREFIX
   port_range_min   = 22
   port_range_max   = 22
 }
