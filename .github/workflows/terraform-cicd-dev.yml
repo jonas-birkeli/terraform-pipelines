@@ -71,7 +71,7 @@ jobs:
     name: Terraform apply compute stack
     needs: terraform-apply-network
     runs-on: self-hosted
-    environment: dev
+    environment: ${{ github.ref_name }}
     defaults:
       run:
         working-directory: delivery/envs/compute
