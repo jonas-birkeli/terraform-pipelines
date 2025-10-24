@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - dev
+      - test
   pull_request:
     branches:
       - dev
@@ -110,3 +111,64 @@ jobs:
       - name: Terraform Apply
         if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
         run: terraform apply -auto-approve tfplan
+
+  create-staging-pr:
+    name: Create PR to Staging
+    needs: terraform-compute
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create or update staging branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          
+          # Check if staging branch exists remotely
+          if git ls-remote --heads origin staging | grep staging; then
+            echo "Staging branch exists"
+            git fetch origin staging
+            git checkout staging
+            git merge origin/dev --no-edit
+          else
+            echo "Creating staging branch from dev"
+            git checkout -b staging
+          fi
+          
+          git push origin staging
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: dev
+          base: staging
+          title: "🚀 Promote dev to staging"
+          body: |
+            ## Automated Promotion
+            
+            This PR promotes changes from `dev` to `staging` after successful deployment.
+            
+            ### Deployment Details
+            - **Workflow Run**: ${{ github.run_number }}
+            - **Commit**: ${{ github.sha }}
+            - **Triggered by**: @${{ github.actor }}
+            
+            ### Changes
+            ${{ github.event.head_commit.message }}
+            
+            ### Review Checklist
+            - [ ] Verify dev deployment is stable
+            - [ ] Review infrastructure changes
+            - [ ] Confirm no breaking changes
+            
+            ---
+            *This PR was automatically created by the dev deployment workflow*
+          labels: |
+            automated-promotion
+            staging
+          draft: false
