@@ -1,19 +1,21 @@
-name: Terraform CI/CD - Dev
+name: Deploy dev and staging
 
 on:
   push:
     branches:
       - dev
+      - staging
   pull_request:
     branches:
       - dev
+      - staging
   workflow_dispatch:
 
 jobs:
-  terraform-network:
+  terraform-apply-network:
     name: Terraform Network
     runs-on: self-hosted
-    environment: dev
+    environment: ${{ github.ref_name }}
     defaults:
       run:
         working-directory: delivery/envs/network
@@ -62,9 +64,9 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
         run: terraform apply -auto-approve tfplan
 
-  terraform-compute:
+  terraform-apply-compute:
     name: Terraform Compute
-    needs: terraform-network
+    needs: terraform-apply-network
     runs-on: self-hosted
     environment: dev
     defaults:
@@ -113,61 +115,33 @@ jobs:
 
   create-staging-pr:
     name: Create PR to Staging
-    needs: terraform-compute
+    needs: terraform-apply-compute
     runs-on: self-hosted
-    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+    if: github.ref_name == 'dev' && github.event_name == 'push'
+    env:
+        GH_ACCESS_TOKEN: ${{ secrets.GH_ACCESS_TOKEN }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Create or update staging branch
+      - name: Authenticate GH CLI
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          
-          # Check if staging branch exists remotely
-          if git ls-remote --heads origin staging | grep staging; then
-            echo "Staging branch exists"
-            git fetch origin staging
-            git checkout staging
-            git merge origin/dev --no-edit
-          else
-            echo "Creating staging branch from dev"
-            git checkout -b staging
-          fi
-          
-          git push origin staging
+          mkdir -p ~/.config/gh
+          echo "git.ntnu.no:
+            user: github-actions[bot]
+            oauth_token: ${GH_ACCESS_TOKEN}
+            git_protocol: https
+          " > ~/.config/gh/hosts.yml
 
-      - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v6
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          branch: dev
-          base: staging
-          title: "🚀 Promote dev to staging"
-          body: |
-            ## Automated Promotion
-            
-            This PR promotes changes from `dev` to `staging` after successful deployment.
-            
-            ### Deployment Details
-            - **Workflow Run**: ${{ github.run_number }}
-            - **Commit**: ${{ github.sha }}
-            - **Triggered by**: @${{ github.actor }}
-            
-            ### Changes
-            ${{ github.event.head_commit.message }}
-            
-            ### Review Checklist
-            - [ ] Verify dev deployment is stable
-            - [ ] Review infrastructure changes
-            - [ ] Confirm no breaking changes
-            
-            ---
-            *This PR was automatically created by the dev deployment workflow*
-          labels: |
-            automated-promotion
-            staging
-          draft: false
+      - name: Verify GH auth
+        run: gh auth status -h git.ntnu.no
+
+      - name: Create PR to Staging
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -B staging
+          git push --force --set-upstream origin staging
+          gh pr create --title "Dev -> Staging" --body "Promoting dev changes to staging after successful deployment. Workflow run: ${{ github.run_number }}, Commit: ${{ github.sha }}, Triggered by: ${{ github.actor }}" --base staging --head dev-to-staging
