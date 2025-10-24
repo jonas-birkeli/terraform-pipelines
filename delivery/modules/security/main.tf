@@ -1,16 +1,16 @@
 resource "openstack_networking_secgroup_v2" "sg" {
-  name        = var.SG_NAME
-  description = var.SG_DESCRIPTION
+  name        = var.sg_name
+  description = var.sg_description
 }
 
 
 resource "openstack_networking_secgroup_rule_v2" "sg_rules" {
-  direction         = var.DIRECTION
-  ethertype         = var.ETHERTYPE
-  protocol          = var.PROTOCOL
-  port_range_min    = var.PORT_RANGE_MIN
-  port_range_max    = var.PORT_RANGE_MAX
-  remote_ip_prefix  = var.REMOTE_IP_PREFIX
+  direction         = var.direction
+  ethertype         = var.ethertype
+  protocol          = var.protocol
+  port_range_min    = var.port_range_min
+  port_range_max    = var.port_range_max
+  remote_ip_prefix  = var.remote_ip_prefix
   security_group_id = openstack_networking_secgroup_v2.sg.id
 }
 

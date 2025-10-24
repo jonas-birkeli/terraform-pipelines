@@ -27,14 +27,14 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| <a name="input_DIRECTION"></a> [DIRECTION](#input\_DIRECTION) | Direction of security group (INGRESS/egress) | `string` | `"ingress"` | no |
-| <a name="input_ETHERTYPE"></a> [ETHERTYPE](#input\_ETHERTYPE) | IP version (IPv4/IPv6) | `string` | `"IPv4"` | no |
-| <a name="input_PORT_RANGE_MAX"></a> [PORT\_RANGE\_MAX](#input\_PORT\_RANGE\_MAX) | Stop value of port range | `number` | n/a | yes |
-| <a name="input_PORT_RANGE_MIN"></a> [PORT\_RANGE\_MIN](#input\_PORT\_RANGE\_MIN) | Start value of port range | `number` | n/a | yes |
-| <a name="input_PROTOCOL"></a> [PROTOCOL](#input\_PROTOCOL) | Protocol for security group (tcp default) | `string` | `"tcp"` | no |
-| <a name="input_REMOTE_IP_PREFIX"></a> [REMOTE\_IP\_PREFIX](#input\_REMOTE\_IP\_PREFIX) | Ip of remote access (10.0.0.0/8 default) | `string` | `"10.0.0.0/8"` | no |
-| <a name="input_SG_DESCRIPTION"></a> [SG\_DESCRIPTION](#input\_SG\_DESCRIPTION) | n/a | `string` | `"Description of security group"` | no |
-| <a name="input_SG_NAME"></a> [SG\_NAME](#input\_SG\_NAME) | Name of security group | `string` | n/a | yes |
+| <a name="input_direction"></a> [direction](#input\_direction) | Direction of security group (INGRESS/egress) | `string` | `"ingress"` | no |
+| <a name="input_ethertype"></a> [ethertype](#input\_ethertype) | IP version (IPv4/IPv6) | `string` | `"IPv4"` | no |
+| <a name="input_port_range_max"></a> [port\_range\_max](#input\_port\_range\_max) | Stop value of port range | `number` | n/a | yes |
+| <a name="input_port_range_min"></a> [port\_range\_min](#input\_port\_range\_min) | Start value of port range | `number` | n/a | yes |
+| <a name="input_protocol"></a> [protocol](#input\_protocol) | Protocol for security group (tcp default) | `string` | `"tcp"` | no |
+| <a name="input_remote_ip_prefix"></a> [remote\_ip\_prefix](#input\_remote\_ip\_prefix) | Ip of remote access (10.0.0.0/8 default) | `string` | `"10.0.0.0/8"` | no |
+| <a name="input_sg_description"></a> [sg\_description](#input\_sg\_description) | n/a | `string` | `"Description of security group"` | no |
+| <a name="input_sg_name"></a> [sg\_name](#input\_sg\_name) | Name of security group | `string` | n/a | yes |
 
 ## Outputs
 
