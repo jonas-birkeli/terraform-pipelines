@@ -1,6 +1,7 @@
 variable "ENVIRONMENT" {
-  type        = string
   description = "Environment name (dev/test/prod)"
+  type        = string
+  default     = "dev"
 }
 
 variable "EXTERNAL_NETWORK_NAME" {
@@ -21,4 +22,20 @@ variable "IMAGE_ID" {
 variable "KEYPAIR_NAME" {
   type        = string
   description = "SSH keypair name"
+}
+
+variable "SG_NAME" {
+  type        = string
+  description = "Name of security group"
+}
+
+variable "SG_DESCRIPTION" {
+  type    = string
+  default = "Description of security group"
+}
+
+variable "SG_REMOTE_IP_PREFIX" {
+  type        = string
+  description = "Remove IP prefix, 10.0.0.0/8 for NTNU"
+  default     = "10.0.0.0/8"
 }
