@@ -148,4 +148,4 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          gh pr create --title "Dev -> Staging" --body "Promoting dev changes to staging after successful deployment. Workflow run: ${{ github.run_number }}, Commit: ${{ github.sha }}, Triggered by: ${{ github.actor }}" --base staging --head staging
+          gh pr create --title "Dev -> Staging" --body "Promoting dev changes to staging after successful deployment. Workflow run: ${{ github.run_number }}, Commit: ${{ github.sha }}, Triggered by: ${{ github.actor }}" --base staging --head dev
