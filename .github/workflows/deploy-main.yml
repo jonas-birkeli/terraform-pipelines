@@ -1,9 +1,11 @@
 name: Deploy Main Automatically
 
 on:
-  pull_request:
+  pull_request:    
     types:
       - closed  # triggers when PR is merged/closed
+    branches:
+      - main
 
 jobs:
   terraform-apply:
