@@ -1,0 +1,42 @@
+name: Deploy dev and staging
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type 'approve' to confirm promotion from staging to main"
+        required: true
+        default: ""
+        type: string
+
+jobs:
+  create-production-pr:
+    name: Create PR from Staging → Main
+    runs-on: self-hosted
+    # Require manual input approval before running (GitHub UI prompt)
+    if: ${{ github.event.inputs.confirm == 'approve' }}
+    env:
+      GH_ACCESS_TOKEN: ${{ secrets.GH_ACCESS_TOKEN }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Authenticate GitHub CLI
+        run: |
+          mkdir -p ~/.config/gh
+          echo "git.ntnu.no:
+            user: github-actions[bot]
+            oauth_token: ${GH_ACCESS_TOKEN}
+            git_protocol: https
+          " > ~/.config/gh/hosts.yml
+
+      - name: Verify GitHub CLI Authentication
+        run: gh auth status -h git.ntnu.no
+
+      - name: Create PR from Staging → Main
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          gh pr create --title "Staging -> Main" --body "Promoting staging stability to dev after successful deployment. Workflow run: ${{ github.run_number }}, Commit: ${{ github.sha }}, Triggered by: ${{ github.actor }}" --base main --head staging
