@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - dev
-      - test
   pull_request:
     branches:
       - dev
@@ -115,7 +114,7 @@ jobs:
   create-staging-pr:
     name: Create PR to Staging
     needs: terraform-compute
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
     steps:
       - name: Checkout repository
