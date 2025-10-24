@@ -37,6 +37,9 @@ jobs:
       TF_VAR_IMAGE_ID: ${{ vars.TF_VAR_IMAGE_ID }}
       TF_VAR_KEYPAIR_NAME: ${{ vars.TF_VAR_KEYPAIR_NAME }}
       TF_VAR_VM_FLAVOR: ${{ vars.TF_VAR_VM_FLAVOR }}
+      TF_VAR_SG_NAME: ${{ vars.TF_VAR_SG_NAME }}
+      TF_VAR_SG_DESCRIPTION: ${{ vars.TF_VAR_SG_DESCRIPTION }}
+      TF_VAR_REMOTE_IP_PREFIX: ${{ vars.TF_VAR_REMOTE_IP_PREFIX }}
 
     steps:
       - name: Checkout repository
@@ -90,6 +93,9 @@ jobs:
       TF_VAR_IMAGE_ID: ${{ vars.TF_VAR_IMAGE_ID }}
       TF_VAR_KEYPAIR_NAME: ${{ vars.TF_VAR_KEYPAIR_NAME }}
       TF_VAR_VM_FLAVOR: ${{ vars.TF_VAR_VM_FLAVOR }}
+      TF_VAR_SG_NAME: ${{ vars.TF_VAR_SG_NAME }}
+      TF_VAR_SG_DESCRIPTION: ${{ vars.TF_VAR_SG_DESCRIPTION }}
+      TF_VAR_REMOTE_IP_PREFIX: ${{ vars.TF_VAR_REMOTE_IP_PREFIX }}
 
     steps:
       - name: Checkout repository
@@ -142,6 +148,4 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git checkout -B staging
-          git push --force --set-upstream origin staging
           gh pr create --title "Dev -> Staging" --body "Promoting dev changes to staging after successful deployment. Workflow run: ${{ github.run_number }}, Commit: ${{ github.sha }}, Triggered by: ${{ github.actor }}" --base staging --head staging
