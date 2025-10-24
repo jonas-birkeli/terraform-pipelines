@@ -34,6 +34,7 @@ No modules.
 | <a name="input_image_id"></a> [image\_id](#input\_image\_id) | Id of image to use | `string` | n/a | yes |
 | <a name="input_keypair_name"></a> [keypair\_name](#input\_keypair\_name) | Name of keypair for autentication | `string` | n/a | yes |
 | <a name="input_network_id"></a> [network\_id](#input\_network\_id) | Id of network to attach to | `string` | n/a | yes |
+| <a name="input_security_group_ids"></a> [security\_group\_ids](#input\_security\_group\_ids) | List of security group IDs to attach to the VM port | `list(string)` | n/a | yes |
 | <a name="input_subnet_id"></a> [subnet\_id](#input\_subnet\_id) | Id of subnet to attach to | `string` | n/a | yes |
 | <a name="input_vm_flavor"></a> [vm\_flavor](#input\_vm\_flavor) | Flavor of image to use | `string` | n/a | yes |
 
