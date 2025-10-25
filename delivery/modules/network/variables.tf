@@ -10,5 +10,4 @@ variable "subnet_cidr" {
 variable "external_network_name" {
   description = "Name of network to attach to"
   type        = string
-  default     = "ntnu-internal"
 }
