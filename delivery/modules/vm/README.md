@@ -30,7 +30,7 @@ No modules.
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | <a name="input_environment"></a> [environment](#input\_environment) | Environment for module | `string` | n/a | yes |
-| <a name="input_external_network_name"></a> [external\_network\_name](#input\_external\_network\_name) | Name of external IP pool name | `string` | `"ntnu-internal"` | no |
+| <a name="input_external_network_name"></a> [external\_network\_name](#input\_external\_network\_name) | Name of external IP pool name | `string` | n/a | yes |
 | <a name="input_image_id"></a> [image\_id](#input\_image\_id) | Id of image to use | `string` | n/a | yes |
 | <a name="input_keypair_name"></a> [keypair\_name](#input\_keypair\_name) | Name of keypair for autentication | `string` | n/a | yes |
 | <a name="input_network_id"></a> [network\_id](#input\_network\_id) | Id of network to attach to | `string` | n/a | yes |

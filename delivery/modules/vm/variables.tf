@@ -11,7 +11,6 @@ variable "keypair_name" {
 variable "external_network_name" {
   description = "Name of external IP pool name"
   type        = string
-  default     = "ntnu-internal"
 }
 
 variable "network_id" {
