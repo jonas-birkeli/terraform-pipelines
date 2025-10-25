@@ -1,10 +1,13 @@
 variable "environment" {
-  type = string
+  description = "Type of environment working in (dev/staging/main)"
+  type        = string
 }
 
 variable "subnet_cidr" {
-  type = string
+  description = "Subnet CIDR for the network created"
+  type        = string
 }
 variable "external_network_name" {
-  type = string
+  description = "Name of network to attach to"
+  type        = string
 }

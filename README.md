@@ -54,3 +54,28 @@ $ ~ cd bootstrap/
 $ ~ terraform apply
 ```
 Terraform should output the ip to ssh into. There, paste the runner code, run `run.sh` in background and exit. Cloud-init fixes all prequisits on startup.
+<!-- BEGIN_TF_DOCS -->
+## Requirements
+
+No requirements.
+
+## Providers
+
+No providers.
+
+## Modules
+
+No modules.
+
+## Resources
+
+No resources.
+
+## Inputs
+
+No inputs.
+
+## Outputs
+
+No outputs.
+<!-- END_TF_DOCS -->
