@@ -66,7 +66,12 @@ $ ~ source set-env.sh
 $ ~ cd bootstrap/
 $ ~ terraform apply
 ```
-Terraform should output the ip to ssh into. There, paste the runner code (found at GitHub -> Settings -> Actions -> Runners -> New  self-hosted runner), run `run.sh` in background and exit. Cloud-init fixes all prequisits on startup.
+Terraform should output the ip to ssh into. There, paste the runner code (found at GitHub -> Settings -> Actions -> Runners -> New  self-hosted runner), run 
+```bash
+sudo ./svc.sh install
+sudo ./svc.sh start
+``` 
+and exit. Cloud-init fixes all prequisits on startup.
 
 ### Local setup
 This project is not made to be ran locally. To do so, create backend.tfvars for HTTP backend in each stack and fill the variables found in README.md for the stack.
