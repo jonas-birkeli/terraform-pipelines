@@ -1,4 +1,4 @@
-name: Deploy Main Automatically
+name: Deploy Main (Automatic)
 
 on:
   pull_request:    
