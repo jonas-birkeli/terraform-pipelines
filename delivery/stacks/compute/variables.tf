@@ -12,11 +12,13 @@ variable "EXTERNAL_NETWORK_NAME" {
 variable "VM_FLAVOR" {
   type        = string
   description = "Flavor name for VM"
+  default     = "gx3.2c2r"
 }
 
 variable "IMAGE_ID" {
   type        = string
   description = "Image ID for VM"
+  default     = "cf5dc427-0a2d-41ea-a9e8-d3e62e8477d0" # Ubuntu Noble numbat
 }
 
 variable "KEYPAIR_NAME" {
