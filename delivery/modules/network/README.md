@@ -31,7 +31,7 @@ No modules.
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | <a name="input_environment"></a> [environment](#input\_environment) | Type of environment working in (dev/staging/main) | `string` | n/a | yes |
-| <a name="input_external_network_name"></a> [external\_network\_name](#input\_external\_network\_name) | Name of network to attach to | `string` | `"ntnu-internal"` | no |
+| <a name="input_external_network_name"></a> [external\_network\_name](#input\_external\_network\_name) | Name of network to attach to | `string` | n/a | yes |
 | <a name="input_subnet_cidr"></a> [subnet\_cidr](#input\_subnet\_cidr) | Subnet CIDR for the network created | `string` | n/a | yes |
 
 ## Outputs
