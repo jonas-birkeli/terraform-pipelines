@@ -15,7 +15,7 @@ resource "openstack_networking_subnet_v2" "subnet" {
 
 # External network lookup
 data "openstack_networking_network_v2" "external" {
-  name = "^${var.external_network_name}$"
+  name = var.external_network_name
 }
 
 # Router
