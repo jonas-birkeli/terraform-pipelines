@@ -1,4 +1,4 @@
-name: Deploy dev and staging
+name: Create PR to main
 
 on:
   workflow_dispatch:

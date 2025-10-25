@@ -7,6 +7,7 @@ variable "ENVIRONMENT" {
 variable "EXTERNAL_NETWORK_NAME" {
   type        = string
   description = "External network for floating IPs"
+  default     = "ntnu-internal"
 }
 
 variable "SUBNET_CIDR" {

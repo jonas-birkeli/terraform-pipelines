@@ -30,14 +30,15 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| <a name="input_environment"></a> [environment](#input\_environment) | n/a | `string` | n/a | yes |
-| <a name="input_external_network_name"></a> [external\_network\_name](#input\_external\_network\_name) | n/a | `string` | n/a | yes |
-| <a name="input_subnet_cidr"></a> [subnet\_cidr](#input\_subnet\_cidr) | n/a | `string` | n/a | yes |
+| <a name="input_environment"></a> [environment](#input\_environment) | Type of environment working in (dev/staging/main) | `string` | n/a | yes |
+| <a name="input_external_network_name"></a> [external\_network\_name](#input\_external\_network\_name) | Name of network to attach to | `string` | n/a | yes |
+| <a name="input_subnet_cidr"></a> [subnet\_cidr](#input\_subnet\_cidr) | Subnet CIDR for the network created | `string` | n/a | yes |
 
 ## Outputs
 
 | Name | Description |
 |------|-------------|
-| <a name="output_network_id"></a> [network\_id](#output\_network\_id) | n/a |
-| <a name="output_subnet_id"></a> [subnet\_id](#output\_subnet\_id) | n/a |
+| <a name="output_external_network_name_used"></a> [external\_network\_name\_used](#output\_external\_network\_name\_used) | The external network name that Terraform is using |
+| <a name="output_network_id"></a> [network\_id](#output\_network\_id) | ID of network created |
+| <a name="output_subnet_id"></a> [subnet\_id](#output\_subnet\_id) | ID of subnet created |
 <!-- END_TF_DOCS -->
