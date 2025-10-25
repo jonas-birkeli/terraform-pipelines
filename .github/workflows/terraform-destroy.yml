@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       environment:
-        description: "Target environment to destroy (e.g. dev, staging, prod)"
+        description: "Target environment to destroy (e.g. dev, staging, main)"
         required: true
         default: "dev"
 
@@ -15,7 +15,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: delivery/envs/${{ github.event.inputs.environment }}
+        working-directory: delivery/stacks/${{ github.event.inputs.environment }}
 
     env:
       # ---------------------------

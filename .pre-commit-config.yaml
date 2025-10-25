@@ -42,7 +42,7 @@ repos:
           - --output-file=README.md
           - --output-mode=inject
           - --recursive
-          - --recursive-path=delivery/envs
+          - --recursive-path=delivery/stacks
           - .
         pass_filenames: false
 

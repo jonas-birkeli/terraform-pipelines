@@ -15,7 +15,7 @@ jobs:
     environment: main
     defaults:
       run:
-        working-directory: delivery/envs/compute
+        working-directory: delivery/stacks/compute
     env:
       # OpenStack credentials
       OS_AUTH_URL: ${{ secrets.OS_AUTH_URL }}

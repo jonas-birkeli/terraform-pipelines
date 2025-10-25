@@ -17,7 +17,7 @@ jobs:
     environment: ${{ github.ref_name }}
     defaults:
       run:
-        working-directory: delivery/envs/network
+        working-directory: delivery/stacks/network
     env:
       # OpenStack credentials
       OS_AUTH_URL: ${{ secrets.OS_AUTH_URL }}
@@ -73,7 +73,7 @@ jobs:
     environment: ${{ github.ref_name }}
     defaults:
       run:
-        working-directory: delivery/envs/compute
+        working-directory: delivery/stacks/compute
     env:
       # OpenStack credentials
       OS_AUTH_URL: ${{ secrets.OS_AUTH_URL }}
