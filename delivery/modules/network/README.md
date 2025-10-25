@@ -38,6 +38,7 @@ No modules.
 
 | Name | Description |
 |------|-------------|
+| <a name="output_external_network_name_used"></a> [external\_network\_name\_used](#output\_external\_network\_name\_used) | The external network name that Terraform is using |
 | <a name="output_network_id"></a> [network\_id](#output\_network\_id) | ID of network created |
 | <a name="output_subnet_id"></a> [subnet\_id](#output\_subnet\_id) | ID of subnet created |
 <!-- END_TF_DOCS -->
